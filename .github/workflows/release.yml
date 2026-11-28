@@ -148,6 +148,21 @@ jobs:
       - name: Build main app
         run: pyinstaller build.spec
 
+      # An old msvcp140 (14.27) bundled anywhere under dist/ brings back the
+      # onnxruntime access-violation crash. Fail the build instead of shipping it.
+      - name: Check bundled VC++ runtime versions
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $dlls = Get-ChildItem dist -Recurse -Include msvcp140*.dll,vcruntime140*.dll
+          if (-not $dlls) { throw "No VC++ runtime DLL found under dist/" }
+          foreach ($d in $dlls) {
+            $v = $d.VersionInfo
+            if ($v.FileMajorPart -lt 14 -or ($v.FileMajorPart -eq 14 -and $v.FileMinorPart -lt 40)) {
+              throw "Old VC++ runtime $($d.FullName): $($v.FileVersion) (need 14.40 or newer)"
+            }
+            Write-Host "$($d.FullName): $($v.FileVersion)"
+          }
+
       - name: Build helper executables
         run: |
           pyinstaller --onefile sapi32.py
