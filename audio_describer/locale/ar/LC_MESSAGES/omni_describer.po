@@ -1798,6 +1798,86 @@ msgstr "فشل تنزيل أو تطبيق التحديث: {}"
 msgid "Update Error"
 msgstr "خطأ في التحديث"
 
+#, python-format
+msgid "AI is thinking... part %(i)d of %(n)d"
+msgstr "الذكاء الاصطناعي يفكر... الجزء %(i)d من %(n)d"
+
+#, python-format
+msgid "Could not reach the vision service at %s. Is the local server running?"
+msgstr "تعذّر الوصول إلى خدمة الرؤية على %s. هل الخادم المحلي قيد التشغيل؟"
+
+msgid "Could not read the length of the video."
+msgstr "تعذّرت قراءة مدة الفيديو."
+
+#, python-format
+msgid "Describing with %s (still frames, without sound)."
+msgstr "جارٍ الوصف باستخدام %s (لقطات ثابتة، بدون صوت)."
+
+msgid "Detecting pauses in the dialogue..."
+msgstr "جارٍ اكتشاف فترات الصمت في الحوار..."
+
+#, python-format
+msgid "FFmpeg could not read frames from the video: %s"
+msgstr "تعذّر على FFmpeg قراءة الإطارات من الفيديو: %s"
+
+msgid "FFmpeg is required to describe a video with another vision model."
+msgstr "FFmpeg مطلوب لوصف الفيديو باستخدام نموذج رؤية آخر."
+
+msgid "Gemini (whole video with its sound)"
+msgstr "Gemini (الفيديو كاملًا مع صوته)"
+
+#, python-format
+msgid "No part of the video could be described: %s"
+msgstr "تعذّر وصف أي جزء من الفيديو: %s"
+
+msgid "Other vision model, OpenAI-compatible (still frames, no sound)"
+msgstr "نموذج رؤية آخر متوافق مع OpenAI (لقطات ثابتة، بدون صوت)"
+
+#, python-format
+msgid "Partly done: generated %d audio descriptions."
+msgstr "اكتمل جزئيًا: تم إنشاء %d وصف صوتي."
+
+msgid "Set the server address and the model of the OpenAI-compatible vision service in Settings."
+msgstr "حدّد عنوان الخادم ونموذج خدمة الرؤية المتوافقة مع OpenAI في الإعدادات."
+
+#, python-format
+msgid "Some parts could not be described (%(spans)s): %(reason)s"
+msgstr "تعذّر وصف بعض الأجزاء (%(spans)s): %(reason)s"
+
+msgid "The vision model did not answer in the expected format."
+msgstr "لم يُجب نموذج الرؤية بالتنسيق المتوقع."
+
+#, python-format
+msgid "The vision service is busy; trying again in %d s..."
+msgstr "خدمة الرؤية مشغولة؛ إعادة المحاولة بعد %d ث..."
+
+#, python-format
+msgid "The vision service is still unavailable after %(n)d attempts: %(detail)s"
+msgstr "لا تزال خدمة الرؤية غير متاحة بعد %(n)d محاولات: %(detail)s"
+
+#, python-format
+msgid "The vision service refused the API key (%(code)d)."
+msgstr "رفضت خدمة الرؤية مفتاح API (%(code)d)."
+
+#, python-format
+msgid "The vision service refused the request (model '%(model)s'): %(detail)s"
+msgstr "رفضت خدمة الرؤية الطلب (النموذج '%(model)s'): %(detail)s"
+
+msgid "Use an https:// address for an online vision service; http:// is only for this computer."
+msgstr "استخدم عنوان https:// لخدمة رؤية عبر الإنترنت؛ http:// مخصص لهذا الكمبيوتر فقط."
+
+msgid "Video descriptions made by:"
+msgstr "تُنشأ أوصاف الفيديو بواسطة:"
+
+msgid "Vision model:"
+msgstr "نموذج الرؤية:"
+
+msgid "Vision service API key (empty for a local server):"
+msgstr "مفتاح API لخدمة الرؤية (اتركه فارغًا للخادم المحلي):"
+
+msgid "Vision service address (OpenRouter, LM Studio, Ollama http://localhost:11434/v1...):"
+msgstr "عنوان خدمة الرؤية (OpenRouter, LM Studio, Ollama http://localhost:11434/v1...):"
+
 #~ msgid "AI did not return a successful response for descriptions."
 #~ msgstr "لم يُرجع الذكاء الاصطناعي استجابة ناجحة للأوصاف."
 

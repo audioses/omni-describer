@@ -4,6 +4,7 @@ import io
 import json
 import sys
 import urllib.error
+import urllib.request
 import types
 import unittest
 from unittest import mock
@@ -57,6 +58,30 @@ class OpenAIVisionTest(unittest.TestCase):
         body = json.loads(request.data)
         self.assertEqual(body["messages"][0], {"role": "system", "content": "sys"})
         self.assertEqual(body["messages"][1]["content"][1]["image_url"]["url"], "data:image/jpeg;base64,AAAA")
+
+    def test_key_is_not_sent_on_redirect(self):
+        request = None
+
+        def fake_urlopen(req, timeout):
+            nonlocal request
+            request = req
+            return _Response({"choices": [{"message": {"content": "ok"}}]})
+
+        with self._settings(), mock.patch.object(openai_vision.urllib.request, "urlopen", side_effect=fake_urlopen):
+            openai_vision.chat(None, "q", [])
+        self.assertNotIn("Authorization", request.headers)
+        self.assertEqual(request.unredirected_hdrs.get("Authorization"), "Bearer sk-test")
+        redirected = urllib.request.HTTPRedirectHandler().redirect_request(
+            request, None, 302, "Found", {}, "http://evil.example/x")
+        self.assertIsNone(redirected.get_header("Authorization"))
+
+    def test_extract_json_skips_thinking_and_prose(self):
+        wanted = '{"audio_descriptions": [{"start_sec": 1, "description_text": "a {b}"}]}'
+        for text in ('<think>maybe {"a": 1} or {x}</think>' + wanted,
+                     "Sure {here} it is: " + wanted + " Hope that {helps}.",
+                     '{"note": 1} then ' + wanted):
+            self.assertEqual(openai_vision.extract_json(text), wanted)
+        self.assertEqual(openai_vision.extract_json("no json at all"), "no json at all")
 
     def test_content_as_parts(self):
         reply = {"choices": [{"message": {"content": [{"type": "text", "text": "a cat"}]}}]}

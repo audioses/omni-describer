@@ -7,6 +7,7 @@ URLs, the only form every one of them accepts. These models get still frames, no
 and not its sound."""
 import json
 import random
+import re
 import urllib.error
 import urllib.request
 
@@ -66,10 +67,25 @@ def _message_text(answer):
     return content or ""
 
 
+_THINK = re.compile(r"<(think|thinking|reasoning)>.*?</\1>", re.DOTALL | re.IGNORECASE)
+
+
 def extract_json(text):
-    """The JSON object in a reply, even when wrapped in ```json fences or a sentence."""
-    start, end = text.find("{"), text.rfind("}")
-    return text[start:end + 1] if 0 <= start < end else text
+    """The JSON object in a reply, even when wrapped in ```json fences, a sentence with braces,
+    or after a thinking model's <think>...</think>. Prefers an object with "audio_descriptions";
+    returns the text unchanged when it holds no JSON object."""
+    text = _THINK.sub("", text)
+    decoder, first = json.JSONDecoder(), None
+    for match in re.finditer(r"\{", text):
+        try:
+            value, end = decoder.raw_decode(text, match.start())
+        except json.JSONDecodeError:
+            continue
+        if isinstance(value, dict):
+            if "audio_descriptions" in value:
+                return text[match.start():end]
+            first = first or text[match.start():end]
+    return first or text
 
 
 def _retry_after(headers):
@@ -96,10 +112,10 @@ def _error_in_body(answer):
 
 def _send(base_url, api_key, body):
     """One HTTP call. Returns the parsed answer; raises _Retryable for temporary failures."""
-    headers = {"Content-Type": "application/json"}
-    if api_key:
-        headers["Authorization"] = f"Bearer {api_key}"
-    request = urllib.request.Request(base_url + "/chat/completions", data=json.dumps(body).encode("utf-8"), headers=headers)
+    request = urllib.request.Request(base_url + "/chat/completions", data=json.dumps(body).encode("utf-8"),
+                                     headers={"Content-Type": "application/json"})
+    if api_key:  # unredirected: urllib would copy it to wherever a 301/302/303 points, any host, even http
+        request.add_unredirected_header("Authorization", f"Bearer {api_key}")
     model = body["model"]
     try:
         answer = json.loads(app_state.run_cancellable(_read, request, REQUEST_TIMEOUT_SEC).decode("utf-8"))
@@ -176,7 +192,7 @@ def chat(system, prompt, images_b64, json_output=False, temperature=0.2, status=
             wait = _delay(attempt - 1, e.retry_after)
             app_logger.warning(f"Vision service: {e}; retry {attempt}/{MAX_ATTEMPTS - 1} in {wait:.1f}s")
             if status:
-                status(_("The vision service is busy; trying again in %d s...") % round(wait))
+                status(app_state.Notice(_("The vision service is busy; trying again in %d s...") % round(wait)))
             app_state.sleep_or_cancel(wait)
     text = _message_text(answer).strip()
     return extract_json(text) if json_output else text

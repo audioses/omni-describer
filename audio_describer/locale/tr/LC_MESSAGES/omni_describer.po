@@ -1932,6 +1932,86 @@ msgstr "Uygulama yeniden başlatılıyor..."
 #~ msgid "Processing chunk %d of %d..."
 #~ msgstr "Parça işleniyor: %d / %d..."
 
+#, python-format
+msgid "AI is thinking... part %(i)d of %(n)d"
+msgstr "Yapay zeka düşünüyor... bölüm %(i)d / %(n)d"
+
+#, python-format
+msgid "Could not reach the vision service at %s. Is the local server running?"
+msgstr "%s adresindeki görüntü hizmetine ulaşılamadı. Yerel sunucu çalışıyor mu?"
+
+msgid "Could not read the length of the video."
+msgstr "Videonun süresi okunamadı."
+
+#, python-format
+msgid "Describing with %s (still frames, without sound)."
+msgstr "%s ile betimleniyor (sabit kareler, ses olmadan)."
+
+msgid "Detecting pauses in the dialogue..."
+msgstr "Diyaloglardaki duraklamalar algılanıyor..."
+
+#, python-format
+msgid "FFmpeg could not read frames from the video: %s"
+msgstr "FFmpeg videodan kareleri okuyamadı: %s"
+
+msgid "FFmpeg is required to describe a video with another vision model."
+msgstr "Bir videoyu başka bir görüntü modeliyle betimlemek için FFmpeg gereklidir."
+
+msgid "Gemini (whole video with its sound)"
+msgstr "Gemini (sesiyle birlikte tüm video)"
+
+#, python-format
+msgid "No part of the video could be described: %s"
+msgstr "Videonun hiçbir bölümü betimlenemedi: %s"
+
+msgid "Other vision model, OpenAI-compatible (still frames, no sound)"
+msgstr "Başka bir görüntü modeli, OpenAI uyumlu (sabit kareler, ses yok)"
+
+#, python-format
+msgid "Partly done: generated %d audio descriptions."
+msgstr "Kısmen tamamlandı: %d betimleme oluşturuldu."
+
+msgid "Set the server address and the model of the OpenAI-compatible vision service in Settings."
+msgstr "OpenAI uyumlu görüntü hizmetinin sunucu adresini ve modelini Ayarlar'dan belirleyin."
+
+#, python-format
+msgid "Some parts could not be described (%(spans)s): %(reason)s"
+msgstr "Bazı bölümler betimlenemedi (%(spans)s): %(reason)s"
+
+msgid "The vision model did not answer in the expected format."
+msgstr "Görüntü modeli beklenen biçimde yanıt vermedi."
+
+#, python-format
+msgid "The vision service is busy; trying again in %d s..."
+msgstr "Görüntü hizmeti meşgul; %d sn içinde yeniden deneniyor..."
+
+#, python-format
+msgid "The vision service is still unavailable after %(n)d attempts: %(detail)s"
+msgstr "Görüntü hizmeti %(n)d denemeden sonra hâlâ kullanılamıyor: %(detail)s"
+
+#, python-format
+msgid "The vision service refused the API key (%(code)d)."
+msgstr "Görüntü hizmeti API anahtarını reddetti (%(code)d)."
+
+#, python-format
+msgid "The vision service refused the request (model '%(model)s'): %(detail)s"
+msgstr "Görüntü hizmeti isteği reddetti (model '%(model)s'): %(detail)s"
+
+msgid "Use an https:// address for an online vision service; http:// is only for this computer."
+msgstr "Çevrimiçi bir görüntü hizmeti için https:// adresi kullanın; http:// yalnızca bu bilgisayar içindir."
+
+msgid "Video descriptions made by:"
+msgstr "Video betimlemelerini yapan:"
+
+msgid "Vision model:"
+msgstr "Görüntü modeli:"
+
+msgid "Vision service API key (empty for a local server):"
+msgstr "Görüntü hizmeti API anahtarı (yerel sunucu için boş bırakın):"
+
+msgid "Vision service address (OpenRouter, LM Studio, Ollama http://localhost:11434/v1...):"
+msgstr "Görüntü hizmeti adresi (OpenRouter, LM Studio, Ollama http://localhost:11434/v1...):"
+
 #~ msgid "Yes"
 #~ msgstr "Evet"
 

@@ -10,6 +10,15 @@ class GenerationCancelled(Exception):
     """Raised when the user cancels a running generation (Escape)."""
 
 
+class Notice(str):
+    """A status message the user must hear (retries, skipped parts). The main window shows
+    every Notice, whatever the UI language; final=True ones are repeated in the final status."""
+    def __new__(cls, text, final=False):
+        notice = super().__new__(cls, text)
+        notice.final = final
+        return notice
+
+
 # The cancel event of the generation running on this thread, so blocking steps deep in the
 # pipeline (ffmpeg, retry waits, HTTP requests) can stop without passing it through every call.
 _local = threading.local()
