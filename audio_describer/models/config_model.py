@@ -84,7 +84,7 @@ DEFAULT_SETTINGS = {
     "vision_base_url": "https://openrouter.ai/api/v1",
     "vision_model": "",                     # model id on that server, e.g. qwen/qwen2.5-vl-72b-instruct, gemma3
     "user_vision_api_key": "",              # empty for a local server
-    "mp3_audio_ducking_level_db": -15,
+    "mp3_audio_ducking_level_db": -10,
     # Description longer than the pause in the dialogue: "pause" holds the original until it ends
     # (extended description, dialogue never covered), "duck" lowers it and talks over.
     "ad_overlap_mode": "pause",

@@ -148,7 +148,7 @@ def _synthesize_all_descriptions(player_instance, descriptions, progress_dialog)
     return description_segments, temp_wav_files
 
 def _apply_ducking_with_fades(original_audio, description_details, ducking_db):
-    FADE_DURATION_MS = 150
+    FADE_DURATION_MS = 400
     
     for i in range(len(description_details) - 1):
         current_desc = description_details[i]
