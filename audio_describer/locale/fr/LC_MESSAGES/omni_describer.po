@@ -43,37 +43,32 @@ msgstr "Exécution de la pré-analyse pour identifier les personnages..."
 
 #: audio_describer/core/audio_describer.py:32
 msgid "Could not determine video duration, skipping character glossary."
-msgstr ""
+msgstr "Impossible de déterminer la durée de la vidéo, glossaire des personnages ignoré."
 
 #: audio_describer/core/audio_describer.py:50
 msgid "Video is long, splitting into chunks for character analysis..."
-msgstr ""
+msgstr "Vidéo longue, découpage en segments pour l'analyse des personnages..."
 
 #: audio_describer/core/audio_describer.py:53
 msgid "Glossary Chunking:"
-msgstr ""
+msgstr "Segmentation du glossaire :"
 
 #: audio_describer/core/audio_describer.py:58
-#, fuzzy, python-format
-#| msgid "Created chunk %d of %d..."
+#, python-format
 msgid "Analyzing character chunk %d of %d..."
-msgstr "Segment %d sur %d créé..."
+msgstr "Analyse des personnages, segment %d sur %d..."
 
 #: audio_describer/core/audio_describer.py:60
 msgid "Chunk Pre-processing:"
-msgstr ""
+msgstr "Pré-traitement du segment :"
 
 #: audio_describer/core/audio_describer.py:74
-#, fuzzy
-#| msgid "Cleaning up temporary video chunks..."
 msgid "Cleaning up temporary glossary chunks..."
-msgstr "Nettoyage des segments vidéo temporaires..."
+msgstr "Nettoyage des segments temporaires du glossaire..."
 
 #: audio_describer/core/audio_describer.py:79
-#, fuzzy
-#| msgid "Character pre-analysis complete."
 msgid "Character pre-analysis complete (merged from chunks)."
-msgstr "Pré-analyse des personnages terminée."
+msgstr "Pré-analyse des personnages terminée (segments fusionnés)."
 
 #: audio_describer/core/audio_describer.py:89
 msgid "Character pre-analysis complete."
@@ -97,7 +92,7 @@ msgstr "Mise en ligne de la vidéo '%s'..."
 #: audio_describer/core/audio_describer.py:114
 #, python-format
 msgid "Video upload initiated: %s. Waiting for processing..."
-msgstr "Mise en ligne de la vidéo initiée : %s. En attente de traitement..."
+msgstr "Mise en ligne de la vidéo lancée : %s. En attente du traitement..."
 
 #: audio_describer/core/audio_describer.py:117
 #: audio_describer/ui/main_window.py:240
@@ -163,7 +158,7 @@ msgstr "La requête VQA a échoué : %s"
 msgid ""
 "AI process stopped while generating glossary due to token limit. Try "
 "simplifying the video or adjusting settings."
-msgstr ""
+msgstr "L'IA s'est arrêtée pendant la création du glossaire : limite de jetons atteinte. Essayez une vidéo plus simple ou modifiez les paramètres."
 
 #: audio_describer/core/audio_describer.py:209
 #, python-format
@@ -190,7 +185,7 @@ msgstr "Description ignorée en raison d'un format MM:SS invalide."
 
 #: audio_describer/core/audio_describer.py:255
 msgid "Ensuring minimum description duration..."
-msgstr "Assurance de la durée minimale de la description..."
+msgstr "Application de la durée minimale des descriptions..."
 
 #: audio_describer/core/audio_describer.py:258
 #, python-format
@@ -371,7 +366,7 @@ msgstr "Impossible de créer le répertoire de téléchargement : %s"
 #: audio_describer/core/youtube_downloader.py:254
 #: audio_describer/ui/settings_dialog.py:32
 msgid "Best Available"
-msgstr "Meilleure Disponible"
+msgstr "Meilleure disponible"
 
 #: audio_describer/core/youtube_downloader.py:275
 msgid "Could not retrieve video info; cannot reliably predict output filename."
@@ -527,7 +522,7 @@ msgstr "Un nom de préréglage et un texte d'invite sont tous deux requis."
 #: audio_describer/ui/add_edit_voice_dialog.py:74
 #: audio_describer/ui/settings_dialog.py:223
 msgid "Input Required"
-msgstr "Saisie Requise"
+msgstr "Saisie requise"
 
 #: audio_describer/ui/add_edit_voice_dialog.py:22
 msgid "Base OpenAI Voice:"
@@ -632,12 +627,12 @@ msgstr "Détails"
 #: audio_describer/ui/edit_description_dialog.py:32
 #: audio_describer/ui/edit_description_dialog.py:217
 msgid "Start Time (sec):"
-msgstr "Heure de début (sec) :"
+msgstr "Début (secondes) :"
 
 #: audio_describer/ui/edit_description_dialog.py:36
 #: audio_describer/ui/edit_description_dialog.py:221
 msgid "End Time (sec):"
-msgstr "Heure de fin (sec) :"
+msgstr "Fin (secondes) :"
 
 #: audio_describer/ui/edit_description_dialog.py:40
 #: audio_describer/ui/edit_description_dialog.py:225
@@ -665,12 +660,11 @@ msgstr "(Aucune description disponible)"
 #: audio_describer/ui/edit_description_dialog.py:142
 #, python-format
 msgid "Start time must be within the video duration (0 to %.2f sec)."
-msgstr ""
-"L'heure de début doit être comprise dans la durée de la vidéo (0 à %.2f sec)."
+msgstr "Le début doit être compris dans la durée de la vidéo (0 à %.2f s)."
 
 #: audio_describer/ui/edit_description_dialog.py:148
 msgid "Invalid start time. Please enter a valid number."
-msgstr "Heure de début invalide. Veuillez entrer un nombre valide."
+msgstr "Début invalide. Veuillez entrer un nombre valide."
 
 #: audio_describer/ui/edit_description_dialog.py:148
 #: audio_describer/ui/edit_description_dialog.py:262
@@ -683,9 +677,7 @@ msgstr "Saisie invalide"
 msgid ""
 "Invalid time range. Times must be within the video duration (0 to %.2f sec) "
 "and end time must be after start time."
-msgstr ""
-"Plage de temps invalide. Les temps doivent être compris dans la durée de la "
-"vidéo (0 à %.2f sec) et l'heure de fin doit être après l'heure de début."
+msgstr "Plage invalide. Le début et la fin doivent être compris dans la durée de la vidéo (0 à %.2f s) et la fin doit être après le début."
 
 #: audio_describer/ui/edit_description_dialog.py:162
 #: audio_describer/ui/edit_description_dialog.py:254
@@ -756,21 +748,19 @@ msgstr "Options d'exportation"
 
 #: audio_describer/ui/export_options_dialog.py:16
 msgid "MP3 Audio (Descriptions mixed with original video)"
-msgstr ""
+msgstr "Audio MP3 (descriptions mixées avec le son de la vidéo)"
 
 #: audio_describer/ui/export_options_dialog.py:17
 msgid "SRT Subtitle File (Descriptions as subtitles)"
-msgstr ""
+msgstr "Fichier de sous-titres SRT (descriptions en sous-titres)"
 
 #: audio_describer/ui/export_options_dialog.py:18
-#, fuzzy
-#| msgid "Plain Text File (.txt)"
 msgid "Plain Text File (.txt) (Descriptions line-by-line)"
-msgstr "Fichier texte brut (.txt)"
+msgstr "Fichier texte brut (.txt) (une description par ligne)"
 
 #: audio_describer/ui/export_options_dialog.py:26
 msgid "Select Export Format"
-msgstr ""
+msgstr "Choisir le format d'exportation"
 
 #: audio_describer/ui/export_options_dialog.py:39
 msgid "&Continue"
@@ -783,7 +773,7 @@ msgstr "Ouvrir un fichier vidéo local"
 #: audio_describer/ui/file_dialogs.py:16 audio_describer/ui/file_dialogs.py:39
 #, python-format
 msgid "%s dialog."
-msgstr "Dialogue %s."
+msgstr "Boîte de dialogue %s."
 
 #: audio_describer/ui/file_dialogs.py:26
 msgid "File selection cancelled."
@@ -808,7 +798,7 @@ msgstr "Aucune URL saisie."
 
 #: audio_describer/ui/file_dialogs.py:75
 msgid "Test Dialogs"
-msgstr "Dialogues de test"
+msgstr "Boîtes de dialogue de test"
 
 #: audio_describer/ui/file_dialogs.py:89
 msgid "Enter YouTube URL"
@@ -855,7 +845,7 @@ msgstr "Le fichier de licence est introuvable. Veuillez contacter le support."
 
 #: audio_describer/ui/main_window.py:34
 msgid "Audio Describer"
-msgstr "Descripteur Audio"
+msgstr "Descripteur audio"
 
 #: audio_describer/ui/main_window.py:57
 msgid "&Open Local Video...\tCtrl+O"
@@ -1070,10 +1060,8 @@ msgid "Timestamp correction complete"
 msgstr "Correction de l'horodatage terminée"
 
 #: audio_describer/ui/main_window.py:242
-#, fuzzy
-#| msgid "Removed %(count)d repetitive descriptions."
 msgid "Removed repetitive descriptions"
-msgstr "%(count)d descriptions répétitives supprimées."
+msgstr "descriptions répétitives supprimées"
 
 #: audio_describer/ui/main_window.py:261
 msgid "Video processing or downloading failed."
@@ -1084,16 +1072,13 @@ msgid "Identifying characters..."
 msgstr "Identification des personnages..."
 
 #: audio_describer/ui/main_window.py:277
-#, fuzzy
-#| msgid "Splitting video into %d chunks..."
 msgid "Splitting video into manageable chunks..."
-msgstr "Division de la vidéo en %d segments..."
+msgstr "Découpage de la vidéo en segments..."
 
 #: audio_describer/ui/main_window.py:287
-#, fuzzy, python-format
-#| msgid "Created chunk %d of %d..."
+#, python-format
 msgid "Processing chunk %d of %d..."
-msgstr "Segment %d sur %d créé..."
+msgstr "Traitement du segment %d sur %d..."
 
 #: audio_describer/ui/main_window.py:291
 #, python-brace-format
@@ -1324,7 +1309,7 @@ msgstr "Modifier le préréglage de voix"
 
 #: audio_describer/ui/player_vqa.py:50 audio_describer/ui/player_vqa.py:135
 msgid "Cannot determine current video time."
-msgstr "Impossible de déterminer le temps actuel de la vidéo."
+msgstr "Impossible de déterminer la position actuelle dans la vidéo."
 
 #: audio_describer/ui/player_vqa.py:50 audio_describer/ui/player_vqa.py:135
 #: audio_describer/ui/settings_dialog.py:400
@@ -1360,12 +1345,12 @@ msgstr "Curseur de progression de la vidéo"
 #: audio_describer/ui/player_window.py:93
 #, python-format
 msgid "&Rewind %ss"
-msgstr "&Rembobiner de %ss"
+msgstr "&Reculer de %s s"
 
 #: audio_describer/ui/player_window.py:95
 #, python-format
 msgid "&Forward %ss"
-msgstr "&Avancer de %ss"
+msgstr "&Avancer de %s s"
 
 #: audio_describer/ui/player_window.py:98
 msgid "Vol:"
@@ -1485,7 +1470,7 @@ msgstr "--- VQA (En savoir plus) ---"
 #: audio_describer/ui/player_window.py:458
 #, python-format
 msgid "Query %s Total"
-msgstr "Requête %s Total"
+msgstr "Total de la requête %s"
 
 #: audio_describer/ui/player_window.py:465
 msgid "GRAND TOTAL"
@@ -1493,7 +1478,7 @@ msgstr "TOTAL GÉNÉRAL"
 
 #: audio_describer/ui/player_window.py:466
 msgid "Total Prompt"
-msgstr "Invite totale"
+msgstr "Total invite"
 
 #: audio_describer/ui/player_window.py:466
 msgid "Total Output"
@@ -1594,7 +1579,7 @@ msgstr "Courtes - Descriptions concises"
 
 #: audio_describer/ui/settings_dialog.py:33
 msgid "Standard - Balanced detail (Default)"
-msgstr "Standard - Détail équilibré (Défaut)"
+msgstr "Standard - Détail équilibré (par défaut)"
 
 #: audio_describer/ui/settings_dialog.py:33
 msgid "Detailed - Rich descriptions"
@@ -1606,7 +1591,7 @@ msgstr "Détection auto. au démarrage"
 
 #: audio_describer/ui/settings_dialog.py:37
 msgid "Arabic"
-msgstr ""
+msgstr "Arabe"
 
 #: audio_describer/ui/settings_dialog.py:38
 msgid "English"
@@ -1618,15 +1603,15 @@ msgstr "Espagnol"
 
 #: audio_describer/ui/settings_dialog.py:40
 msgid "French"
-msgstr ""
+msgstr "Français"
 
 #: audio_describer/ui/settings_dialog.py:41
 msgid "Italian"
-msgstr ""
+msgstr "Italien"
 
 #: audio_describer/ui/settings_dialog.py:42
 msgid "Portuguese"
-msgstr ""
+msgstr "Portugais"
 
 #: audio_describer/ui/settings_dialog.py:43
 msgid "Russian"
@@ -1642,7 +1627,7 @@ msgstr "Ukrainien"
 
 #: audio_describer/ui/settings_dialog.py:48
 msgid "Info (Default)"
-msgstr "Info (Défaut)"
+msgstr "Info (par défaut)"
 
 #: audio_describer/ui/settings_dialog.py:48
 msgid "Debug"
@@ -1670,7 +1655,7 @@ msgstr "2 IPS (Coût extrêmement bas, pour les scènes statiques)"
 
 #: audio_describer/ui/settings_dialog.py:52
 msgid "OpenAI TTS (High Quality)"
-msgstr "TTS OpenAI (Haute Qualité)"
+msgstr "TTS OpenAI (haute qualité)"
 
 #: audio_describer/ui/settings_dialog.py:54
 msgid "SAPI5 (64-bit Voices)"
@@ -1686,7 +1671,7 @@ msgstr "Qualité de téléchargement des vidéos YouTube :"
 
 #: audio_describer/ui/settings_dialog.py:82
 msgid "Application Language (Requires Restart):"
-msgstr "Langue de l'application (Nécessite un redémarrage) :"
+msgstr "Langue de l'application (nécessite un redémarrage) :"
 
 #: audio_describer/ui/settings_dialog.py:86
 msgid "Logging Level:"
@@ -1694,7 +1679,7 @@ msgstr "Niveau de journalisation :"
 
 #: audio_describer/ui/settings_dialog.py:90
 msgid "Allow descriptions to interrupt current speech"
-msgstr "Autoriser les descriptions à interrompre la parole en cours"
+msgstr "Autoriser les descriptions à couper le lecteur d'écran en cours de lecture"
 
 #: audio_describer/ui/settings_dialog.py:93
 msgid "General"
@@ -1730,7 +1715,7 @@ msgstr "Envoyer uniquement la vidéo (sans audio) à l'IA"
 
 #: audio_describer/ui/settings_dialog.py:121
 msgid "Disable Safety Filters (Use with caution)"
-msgstr "Désactiver les filtres de sécurité (Utiliser avec prudence)"
+msgstr "Désactiver les filtres de sécurité (à utiliser avec prudence)"
 
 #: audio_describer/ui/settings_dialog.py:123
 msgid "Enable Video Chunking for Long Videos"
@@ -1782,11 +1767,11 @@ msgstr "Ceci est un test de la voix sélectionnée."
 
 #: audio_describer/ui/settings_dialog.py:170
 msgid "Test"
-msgstr "Test"
+msgstr "Tester"
 
 #: audio_describer/ui/settings_dialog.py:174
 msgid "Original Audio Ducking (-dB, for MP3):"
-msgstr "Atténuation de l'audio original (-dB, pour MP3) :"
+msgstr "Atténuation du son original (-dB, pour le MP3) :"
 
 #: audio_describer/ui/settings_dialog.py:178
 msgid "Audio Output"
@@ -1803,7 +1788,7 @@ msgstr "Erreur lors du test de la voix : %s"
 
 #: audio_describer/ui/settings_dialog.py:255
 msgid "Test Failed"
-msgstr "Test échoué"
+msgstr "Échec du test"
 
 #: audio_describer/ui/settings_dialog.py:272
 msgid "SAPI5 (64-bit) Settings"
@@ -1823,7 +1808,7 @@ msgstr "Impossible d'enregistrer les paramètres."
 
 #: audio_describer/utils/motm_checker.py:32
 msgid "A Message from the Developer"
-msgstr ""
+msgstr "Un message du développeur"
 
 #: audio_describer/utils/update_checker.py:34
 msgid ""
@@ -1844,14 +1829,12 @@ msgid "Downloading Update"
 msgstr "Téléchargement de la mise à jour"
 
 #: audio_describer/utils/update_checker.py:43
-#, fuzzy
-#| msgid "Downloading from URL..."
 msgid "Downloading..."
-msgstr "Téléchargement depuis l'URL..."
+msgstr "Téléchargement..."
 
 #: audio_describer/utils/update_checker.py:68
 msgid "Updater component not found."
-msgstr ""
+msgstr "Composant de mise à jour introuvable."
 
 #: audio_describer/utils/update_checker.py:89
 msgid "Failed to download or apply update: {}"
@@ -1866,7 +1849,7 @@ msgstr "Erreur de mise à jour"
 #: dist/run_app/_internal/_tk_data/fontchooser.tcl:17
 #: dist/run_app/_internal/_tk_data/fontchooser.tcl:374
 msgid "Regular"
-msgstr ""
+msgstr "Normal"
 
 #: ⁨dist/run_app - Kopya/_internal/_tk_data/fontchooser.tcl⁩:18
 #: ⁨dist/run_app - Kopya/_internal/_tk_data/fontchooser.tcl⁩:383
@@ -1875,7 +1858,7 @@ msgstr ""
 #: dist/run_app/_internal/_tk_data/fontchooser.tcl:383
 #: dist/run_app/_internal/_tk_data/fontchooser.tcl:466
 msgid "Italic"
-msgstr ""
+msgstr "Italique"
 
 #: ⁨dist/run_app - Kopya/_internal/_tk_data/fontchooser.tcl⁩:19
 #: ⁨dist/run_app - Kopya/_internal/_tk_data/fontchooser.tcl⁩:381
@@ -1884,7 +1867,7 @@ msgstr ""
 #: dist/run_app/_internal/_tk_data/fontchooser.tcl:381
 #: dist/run_app/_internal/_tk_data/fontchooser.tcl:463
 msgid "Bold"
-msgstr ""
+msgstr "Gras"
 
 #: ⁨dist/run_app - Kopya/_internal/_tk_data/fontchooser.tcl⁩:40
 #: dist/run_app/_internal/_tk_data/fontchooser.tcl:40
@@ -1896,99 +1879,93 @@ msgstr ""
 #: dist/run_app/_internal/_tk_data/fontchooser.tcl:85
 #: dist/run_app/_internal/_tk_data/fontchooser.tcl:152
 msgid "Font"
-msgstr ""
+msgstr "Police"
 
 #: ⁨dist/run_app - Kopya/_internal/_tk_data/fontchooser.tcl⁩:182
 #: ⁨dist/run_app - Kopya/_internal/_tk_data/fontchooser.tcl⁩:187
 #: dist/run_app/_internal/_tk_data/fontchooser.tcl:182
 #: dist/run_app/_internal/_tk_data/fontchooser.tcl:187
 msgid "&Size:"
-msgstr ""
+msgstr "&Taille :"
 
 #: ⁨dist/run_app - Kopya/_internal/_tk_data/fontchooser.tcl⁩:185
 #: dist/run_app/_internal/_tk_data/fontchooser.tcl:185
 msgid "&Font:"
-msgstr ""
+msgstr "&Police :"
 
 #: ⁨dist/run_app - Kopya/_internal/_tk_data/fontchooser.tcl⁩:186
 #: dist/run_app/_internal/_tk_data/fontchooser.tcl:186
 msgid "Font st&yle:"
-msgstr ""
+msgstr "St&yle de police :"
 
 #: ⁨dist/run_app - Kopya/_internal/_tk_data/fontchooser.tcl⁩:206
 #: dist/run_app/_internal/_tk_data/fontchooser.tcl:206
 msgid "Effects"
-msgstr ""
+msgstr "Effets"
 
 #: ⁨dist/run_app - Kopya/_internal/_tk_data/fontchooser.tcl⁩:209
 #: dist/run_app/_internal/_tk_data/fontchooser.tcl:209
 msgid "Stri&keout"
-msgstr ""
+msgstr "&Barré"
 
 #: ⁨dist/run_app - Kopya/_internal/_tk_data/fontchooser.tcl⁩:213
 #: dist/run_app/_internal/_tk_data/fontchooser.tcl:213
 msgid "&Underline"
-msgstr ""
+msgstr "&Souligné"
 
 #: ⁨dist/run_app - Kopya/_internal/_tk_data/fontchooser.tcl⁩:219
 #: dist/run_app/_internal/_tk_data/fontchooser.tcl:219
 msgid "Cancel"
-msgstr ""
+msgstr "Annuler"
 
 #: ⁨dist/run_app - Kopya/_internal/_tk_data/fontchooser.tcl⁩:221
 #: dist/run_app/_internal/_tk_data/fontchooser.tcl:221
 msgid "&Apply"
-msgstr ""
+msgstr "&Appliquer"
 
 #: ⁨dist/run_app - Kopya/_internal/_tk_data/fontchooser.tcl⁩:260
 #: dist/run_app/_internal/_tk_data/fontchooser.tcl:260
 msgid "Sample"
-msgstr ""
+msgstr "Aperçu"
 
 #: ⁨dist/run_app - Kopya/_internal/_tk_data/fontchooser.tcl⁩:379
 #: ⁨dist/run_app - Kopya/_internal/_tk_data/fontchooser.tcl⁩:469
 #: dist/run_app/_internal/_tk_data/fontchooser.tcl:379
 #: dist/run_app/_internal/_tk_data/fontchooser.tcl:469
 msgid "Bold Italic"
-msgstr ""
+msgstr "Gras italique"
 
 #: newupdater.py:58
 msgid "Ignoring self-update for {}. It will be updated on the next run."
-msgstr ""
+msgstr "Mise à jour de {} ignorée. Elle sera faite au prochain lancement."
 
 #: newupdater.py:74
-#, fuzzy
-#| msgid "Cleaning up test file: %s"
 msgid "Cleaning up update files..."
-msgstr "Nettoyage du fichier de test : %s"
+msgstr "Nettoyage des fichiers de mise à jour..."
 
 #: updaterorg.py:51
-#, fuzzy
-#| msgid "Export Successful"
 msgid "Extraction successful."
-msgstr "Exportation réussie"
+msgstr "Extraction réussie."
 
 #: updaterorg.py:56
 msgid ""
 "Permission denied (Attempt {}/{}). The application might still be closing. "
 "Retrying in {} second..."
-msgstr ""
+msgstr "Accès refusé (tentative {}/{}). L'application est peut-être encore en cours de fermeture. Nouvel essai dans {} seconde..."
 
 #: updaterorg.py:61
-#, fuzzy
-#| msgid "An unexpected error occurred during self-test: %s"
 msgid "An unexpected error occurred during extraction: {}"
-msgstr "Une erreur inattendue s'est produite pendant l'auto-test : %s"
+msgstr "Une erreur inattendue s'est produite pendant l'extraction : {}"
 
 #: updaterorg.py:66
 msgid ""
 "Failed to update after {} attempts. The application files are likely still "
 "in use."
-msgstr ""
+msgstr "Échec de la mise à jour après {} tentatives. Les fichiers de l'application sont probablement encore utilisés."
 
 #: updaterorg.py:74
 msgid "Relaunching application..."
-msgstr ""
+msgstr "Redémarrage de l'application..."
 
 #, python-format
 msgid "AI is thinking... part %(i)d of %(n)d"
@@ -2007,6 +1984,15 @@ msgstr "Description avec %s (images fixes, sans le son)."
 
 msgid "Detecting pauses in the dialogue..."
 msgstr "Détection des pauses dans les dialogues..."
+
+msgid "When a description is longer than the pause in the dialogue (player and MP3):"
+msgstr "Quand une description est plus longue que la pause dans les dialogues (lecteur et MP3) :"
+
+msgid "Pause the video until the description ends (dialogue never covered)"
+msgstr "Mettre la vidéo en pause jusqu'à la fin de la description (dialogues jamais couverts)"
+
+msgid "Lower the original sound and keep playing (may cover dialogue)"
+msgstr "Baisser le son original et continuer la lecture (peut couvrir les dialogues)"
 
 #, python-format
 msgid "FFmpeg could not read frames from the video: %s"

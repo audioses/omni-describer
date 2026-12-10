@@ -227,6 +227,30 @@ def _apply_ducking_with_fades(original_audio, description_details, ducking_db):
         
     return processed_audio, []
 
+def _insert_pauses(original_audio, pauses):
+    """Hold the original (silence) at each (original_sec, pause_sec), for extended descriptions."""
+    out, last = AudioSegment.empty(), 0
+    for at_sec, pause_sec in pauses:
+        at_ms = int(at_sec * 1000)
+        out += original_audio[last:at_ms] + AudioSegment.silent(duration=int(pause_sec * 1000), frame_rate=original_audio.frame_rate)
+        last = at_ms
+    return out + original_audio[last:]
+
+def _schedule_extended(player_instance, original_audio, descriptions, description_details):
+    """Move descriptions so none covers speech; the original pauses where they run long."""
+    windows = None
+    if config_model.get_setting("detect_speech_pauses"):
+        from ..core import vad
+        windows = vad.detect_speech_free_windows(player_instance.video_path, original_audio.duration_seconds, min_gap=0.3)
+    if windows is None:  # no local speech detection: trust each description's own time span
+        windows = [(start, end) for start, end, _text in descriptions]
+    ads = [(d["start_sec"], d["segment"].duration_seconds) for d in description_details]
+    out_starts, pauses = timing.extended_ad_schedule(ads, windows)
+    for d, start in zip(description_details, out_starts):
+        d["start_sec"] = start
+    app_logger.info(f"Extended description: {len(pauses)} pauses, +{sum(p for _a, p in pauses):.1f}s")
+    return _insert_pauses(original_audio, pauses)
+
 def _perform_mp3_export_thread(player_instance, output_path, descriptions, options):
     temp_files = []
     progress_dialog = player_instance.progress_dialog
@@ -249,6 +273,9 @@ def _perform_mp3_export_thread(player_instance, output_path, descriptions, optio
         call_if_open(player_instance, progress_dialog.Update, len(descriptions) + 2, gettext_("Mixing audio tracks..."))
         original_audio = AudioSegment.from_file(original_audio_path)
         ducking_db = float(config_model.get_setting("mp3_audio_ducking_level_db"))
+        if config_model.get_setting("ad_overlap_mode") == "pause":
+            call_if_open(player_instance, progress_dialog.Update, len(descriptions) + 2, gettext_("Detecting pauses in the dialogue..."))
+            original_audio = _schedule_extended(player_instance, original_audio, descriptions, description_details)
         
         mixed_audio, _ = _apply_ducking_with_fades(original_audio, description_details, ducking_db)
         

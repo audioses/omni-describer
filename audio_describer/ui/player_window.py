@@ -120,6 +120,7 @@ class PlayerWindow(wx.Dialog):
         self.is_temp_video = is_temp_video
         self.parent_frame = parent
         self.currently_playing_description_index = -1
+        self._hold_token = None  # extended description: pending pause/resume of the video
         self._is_closing = False
         self._user_is_dragging_slider = False
         self.ask_more_dialog_instance = None
@@ -271,6 +272,7 @@ class PlayerWindow(wx.Dialog):
     def OnPlayPause(self, event):
         if not self.vlc_player or self._is_closing:
             return
+        self._hold_token = None  # the user takes over: cancel a pending extended-description resume
 
         state = self.vlc_player.get_state()
         app_logger.info(f"Play button clicked. Current VLC state: {state}")
@@ -362,6 +364,8 @@ class PlayerWindow(wx.Dialog):
                         if self.vlc_player.is_playing():
                             interrupt_speech = config_model.get_setting("player_allow_speech_interruption")
                             speak_message(text, interrupt=interrupt_speech)
+                            if config_model.get_setting("ad_overlap_mode") == "pause":
+                                self._hold_for_description(end - current_pos_sec, text)
                     
                     found_desc = True
                     break
@@ -370,6 +374,27 @@ class PlayerWindow(wx.Dialog):
                 if self.currently_playing_description_index != -1:
                     self.currently_playing_description_index = -1
                     self.current_desc_text_ctrl.SetValue("")
+
+    def _hold_for_description(self, time_left, text):
+        """Extended description: if the text needs longer than its pause, hold the video when the
+        pause ends and resume once it has been read, instead of talking over the dialogue."""
+        # ponytail: screen reader speed unknown, estimated at 2.5 words/s; the MP3 export measures it.
+        overflow = len(text.split()) / 2.5 - time_left
+        if overflow <= 0:
+            return
+        token = self._hold_token = object()
+
+        def resume():
+            if self._hold_token is token and self.vlc_player and not self._is_closing:
+                self._hold_token = None
+                self.vlc_player.play()
+
+        def hold():
+            if self._hold_token is token and self.vlc_player and self.vlc_player.is_playing():
+                self.vlc_player.pause()
+                wx.CallLater(int(overflow * 1000), resume)
+
+        wx.CallLater(max(0, int(time_left * 1000)), hold)
 
     def OnCloseWindow(self, event):
         app = wx.GetApp()
