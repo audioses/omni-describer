@@ -26,11 +26,22 @@ def _log():
     return logging.getLogger("test_layout_cleanup")
 
 
-def _make(root, names):
+# What v2.1.2 put in the folders it may have merged into a user's folder.
+SHIPPED_IN = {"doc": "en/help.html", "locale": "fr/LC_MESSAGES/omni_describer.mo",
+              "notifs": "start.mp3", "bin": "vlc/plugins/libfoo.dll"}
+
+
+def _make(root, names, shipped=False):
+    """Files, or folders with a user file inside (with shipped=True, the folders
+    v2.1.2 merged hold one of its own files instead)."""
     for name in names:
         path = os.path.join(root, name)
         if name.endswith(FILE_SUFFIXES):
             open(path, "w").close()
+        elif shipped and name in SHIPPED_IN:
+            inner = os.path.join(path, *SHIPPED_IN[name].split("/"))
+            os.makedirs(os.path.dirname(inner), exist_ok=True)
+            open(inner, "w").close()
         else:
             os.makedirs(os.path.join(path, "inside"), exist_ok=True)
             open(os.path.join(path, "inside", "file.txt"), "w").close()
@@ -39,9 +50,14 @@ def _make(root, names):
 class StaleEntriesTest(unittest.TestCase):
     def test_flat_to_internal_removes_only_v212_names_marker_last(self):
         names = stale_flat_layout_entries(OLD_FLAT + USER_DATA + ["_internal"])
-        self.assertEqual(names[-1], "base_library.zip")
+        self.assertEqual(names[-2:], ["notifs", "base_library.zip"])
         self.assertEqual(sorted(names),
                          sorted(set(OLD_FLAT) - {"omni_describer.exe", "updater.exe", "sapi32.exe"}))
+
+    def test_other_pyinstaller5_app_without_notifs_nothing(self):
+        # Another flat PyInstaller 5 app in the same folder as a fresh Omni install.
+        other = ["base_library.zip", "python311.dll", "wx", "tcl", "_ssl.pyd"]
+        self.assertEqual(stale_flat_layout_entries(NEW_TOP + other + UNRELATED), [])
 
     def test_without_marker_nothing(self):
         # Fresh _internal install extracted into a folder full of unrelated files.
@@ -51,8 +67,9 @@ class StaleEntriesTest(unittest.TestCase):
         self.assertEqual(stale_flat_layout_entries(OLD_FLAT + USER_DATA), [])
 
     def test_unknown_dll_and_user_files_never_listed(self):
-        top = NEW_TOP + ["base_library.zip", "some_driver.dll", "plugin.pyd", "notes.dist-info", "Report.docx"]
-        self.assertEqual(stale_flat_layout_entries(top), ["base_library.zip"])
+        top = NEW_TOP + ["base_library.zip", "notifs", "some_driver.dll", "plugin.pyd", "notes.dist-info",
+                         "Report.docx"]
+        self.assertEqual(stale_flat_layout_entries(top), ["notifs", "base_library.zip"])
 
     def test_list_shape(self):
         lst = layout_cleanup.V212_TOP_LEVEL
@@ -80,14 +97,14 @@ class RemoveTest(unittest.TestCase):
 
     def test_flat_update_removes_old_files_and_is_idempotent(self):
         with tempfile.TemporaryDirectory() as app:
-            _make(app, OLD_FLAT + USER_DATA + ["_internal", "some_driver.dll"])
+            _make(app, OLD_FLAT + USER_DATA + ["_internal", "some_driver.dll"], shipped=True)
             for _ in range(2):
                 remove_stale_flat_layout(app, _log())
                 self.assertEqual(sorted(os.listdir(app)), sorted(NEW_TOP + USER_DATA + ["some_driver.dll"]))
 
     def test_locked_entry_keeps_marker_for_retry(self):
         with tempfile.TemporaryDirectory() as app:
-            _make(app, NEW_TOP + ["python311.dll", "_ssl.pyd", "base_library.zip"])
+            _make(app, NEW_TOP + ["python311.dll", "_ssl.pyd", "base_library.zip", "notifs"], shipped=True)
             real_remove = os.remove
 
             def locked(path):
@@ -102,6 +119,37 @@ class RemoveTest(unittest.TestCase):
             self.assertNotIn("_ssl.pyd", left)
             remove_stale_flat_layout(app, _log())  # next start, no longer locked
             self.assertEqual(sorted(os.listdir(app)), sorted(NEW_TOP))
+
+    def test_user_files_in_merged_folders_are_kept(self):
+        with tempfile.TemporaryDirectory() as app:
+            _make(app, NEW_TOP + ["base_library.zip", "python311.dll"])
+            shipped = ["doc/en/help.html", "doc/fr/license.txt", "locale/fr/LC_MESSAGES/omni_describer.mo",
+                       "notifs/start.mp3", "bin/ffmpeg.exe", "bin/yt-dlp.exe", "bin/vlc/plugins/a/b.dll"]
+            user = ["doc/my_thesis.docx", "doc/en/notes.txt", "bin/mytool.exe", "locale/readme.txt"]
+            for rel in shipped + user:
+                p = os.path.join(app, *rel.split("/"))
+                os.makedirs(os.path.dirname(p), exist_ok=True)
+                open(p, "w").close()
+            remove_stale_flat_layout(app, _log())
+            for rel in user:
+                self.assertTrue(os.path.exists(os.path.join(app, *rel.split("/"))), rel)
+            for rel in shipped:
+                self.assertFalse(os.path.exists(os.path.join(app, *rel.split("/"))), rel)
+            self.assertFalse(os.path.exists(os.path.join(app, "doc", "fr")))  # emptied: removed
+            self.assertFalse(os.path.exists(os.path.join(app, "bin", "vlc")))
+            self.assertEqual(sorted(os.listdir(app)), sorted(NEW_TOP + ["bin", "doc", "locale"]))
+            remove_stale_flat_layout(app, _log())  # markers gone: second start changes nothing
+            self.assertTrue(os.path.exists(os.path.join(app, "doc", "my_thesis.docx")))
+
+    def test_junction_is_skipped_without_blocking_the_markers(self):
+        with tempfile.TemporaryDirectory() as app:
+            _make(app, NEW_TOP + ["wx", "python311.dll", "base_library.zip", "notifs"], shipped=True)
+            real = layout_cleanup._is_link
+            with mock.patch.object(layout_cleanup, "_is_link",
+                                   side_effect=lambda p: p.endswith("wx") or real(p)):
+                remove_stale_flat_layout(app, _log())
+            # The "junction" is left alone, and the cleanup still completes once.
+            self.assertEqual(sorted(os.listdir(app)), sorted(NEW_TOP + ["wx"]))
 
     def test_missing_dir_does_not_raise(self):
         remove_stale_flat_layout(os.path.join(tempfile.gettempdir(), "no-such-app-dir-xyz"), _log())
