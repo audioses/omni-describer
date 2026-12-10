@@ -90,7 +90,7 @@ _setup_vlc_environment()
 
 
 from ..utils.logger import app_logger
-from ..core import video_processor
+from ..core import video_processor, timing
 from .accessibility_utils import speak_message, set_control_accessible_name
 from .edit_description_dialog import EditDescriptionDialog
 from .glossary_dialog import GlossaryDialog
@@ -364,7 +364,8 @@ class PlayerWindow(wx.Dialog):
                         if self.vlc_player.is_playing():
                             interrupt_speech = config_model.get_setting("player_allow_speech_interruption")
                             speak_message(text, interrupt=interrupt_speech)
-                            if config_model.get_setting("ad_overlap_mode") == "pause":
+                            if (config_model.get_setting("ad_overlap_mode") == "pause"
+                                    and timing.FLAG_TRANSLATION not in timing.flags_of(self.descriptions[i])):
                                 self._hold_for_description(end - current_pos_sec, text)
                     
                     found_desc = True

@@ -244,7 +244,9 @@ def _schedule_extended(player_instance, original_audio, descriptions, descriptio
         windows = vad.detect_speech_free_windows(player_instance.video_path, original_audio.duration_seconds, min_gap=0.3)
     if windows is None:  # no local speech detection: trust each description's own time span
         windows = [(start, end) for start, end, _text in descriptions]
-    ads = [(d["start_sec"], d["segment"].duration_seconds) for d in description_details]
+    # Translated dialogue is read over its line, original lowered (Netflix AD guide 2.2): never holds.
+    ads = [(d["start_sec"], 0.0 if timing.FLAG_TRANSLATION in timing.flags_of(desc) else d["segment"].duration_seconds)
+           for d, desc in zip(description_details, descriptions)]
     out_starts, pauses = timing.extended_ad_schedule(ads, windows)
     for d, start in zip(description_details, out_starts):
         d["start_sec"] = start
