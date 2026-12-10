@@ -79,7 +79,8 @@ class OpenAIVisionTest(unittest.TestCase):
         wanted = '{"audio_descriptions": [{"start_sec": 1, "description_text": "a {b}"}]}'
         for text in ('<think>maybe {"a": 1} or {x}</think>' + wanted,
                      "Sure {here} it is: " + wanted + " Hope that {helps}.",
-                     '{"note": 1} then ' + wanted):
+                     '{"note": 1} then ' + wanted,
+                     'draft {"audio_descriptions": []}</think>' + wanted):
             self.assertEqual(openai_vision.extract_json(text), wanted)
         self.assertEqual(openai_vision.extract_json("no json at all"), "no json at all")
 

@@ -43,7 +43,7 @@ class FramesVideoTest(unittest.TestCase):
         self.assertEqual([g["id"] for g in glossary], ["woman"])
 
     def test_parse_invalid_reply_is_a_failure(self):
-        for raw in ("not json", "[]", '{"audio_descriptions": "x"}', None):
+        for raw in ("not json", "[]", '{"audio_descriptions": "x"}', None, "{}", '{"note": 1}'):
             with self.assertRaises(frames_video.SegmentFailed):
                 frames_video.parse_segment(raw, 0, 25)
 

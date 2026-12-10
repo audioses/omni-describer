@@ -75,6 +75,8 @@ def extract_json(text):
     or after a thinking model's <think>...</think>. Prefers an object with "audio_descriptions";
     returns the text unchanged when it holds no JSON object."""
     text = _THINK.sub("", text)
+    # Some servers strip the opening tag: keep only what follows the last closing one.
+    text = re.split(r"</(?:think|thinking|reasoning)>", text, flags=re.IGNORECASE)[-1]
     decoder, first = json.JSONDecoder(), None
     for match in re.finditer(r"\{", text):
         try:

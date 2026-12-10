@@ -88,7 +88,7 @@ def parse_segment(raw, seg_start, seg_end):
         data = json.loads(raw)
     except (json.JSONDecodeError, TypeError):
         data = None
-    if not isinstance(data, dict) or not isinstance(data.get("audio_descriptions", []), list):
+    if not isinstance(data, dict) or not isinstance(data.get("audio_descriptions"), list):
         app_logger.warning(f"Vision model returned invalid JSON: {str(raw)[:300]}")
         raise SegmentFailed(_("The vision model did not answer in the expected format."))
     descriptions = []
@@ -174,6 +174,7 @@ def describe_video(video_path, user_prompt="", status=None, initial_glossary=Non
                                      [b for _t, b in frames], json_output=True, status=status)
             new, new_glossary = parse_segment(raw, start, end)
         except (GeminiAPIError, SegmentFailed) as e:
+            app_state.raise_if_cancelled()  # Escape during this segment: cancel, don't count it as skipped
             if isinstance(e, GeminiAPIError) and not descriptions and not skipped:
                 raise  # first request: show the real error (wrong key, model...)
             last_error = e
