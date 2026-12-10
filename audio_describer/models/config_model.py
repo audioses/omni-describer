@@ -77,14 +77,17 @@ DEFAULT_SETTINGS = {
     "google_voice_female": "",
     "google_voice_male": "",
     # Silero VAD (optional onnxruntime): pauses without speech, listed in the prompt.
-    "detect_speech_pauses": False,
+    "detect_speech_pauses": True,
     # Video descriptions by another vision model: frames sampled per segment, sent to any
     # OpenAI-compatible server (OpenRouter, OpenAI, LM Studio, Ollama's http://localhost:11434/v1...).
     "video_backend": "gemini",              # gemini | openai
     "vision_base_url": "https://openrouter.ai/api/v1",
     "vision_model": "",                     # model id on that server, e.g. qwen/qwen2.5-vl-72b-instruct, gemma3
     "user_vision_api_key": "",              # empty for a local server
-    "mp3_audio_ducking_level_db": -15,
+    "mp3_audio_ducking_level_db": -10,
+    # Description longer than the pause in the dialogue: "pause" holds the original until it ends
+    # (extended description, dialogue never covered), "duck" lowers it and talks over.
+    "ad_overlap_mode": "pause",
     "player_volume_percent": 50,
     "webapp_banner_shown": False,
 }

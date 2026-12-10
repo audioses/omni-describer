@@ -282,8 +282,14 @@ class SettingsDialog(wx.Dialog):
         audio_sizer.Add(test_sizer, 0, wx.EXPAND|wx.ALL, 5)
         
         audio_sizer.Add(wx.StaticText(self.audio_output_panel, label=_("Original Audio Ducking (-dB, for MP3):")), 0, wx.ALL, 5)
-        self.ducking_spin = wx.SpinCtrl(self.audio_output_panel, value="-15", min=-60, max=0)
+        self.ducking_spin = wx.SpinCtrl(self.audio_output_panel, value="-10", min=-60, max=0)
         audio_sizer.Add(self.ducking_spin, 0, wx.EXPAND|wx.ALL, 5)
+        self.overlap_modes = ["pause", "duck"]
+        self.overlap_radio = wx.RadioBox(self.audio_output_panel, label=_("When a description is longer than the pause in the dialogue (player and MP3):"),
+                                         choices=[_("Pause the video until the description ends (dialogue never covered)"),
+                                                  _("Lower the original sound and keep playing (may cover dialogue)")],
+                                         majorDimension=1, style=wx.RA_SPECIFY_COLS)
+        audio_sizer.Add(self.overlap_radio, 0, wx.EXPAND|wx.ALL, 5)
         self.audio_output_panel.SetSizer(audio_sizer)
         self.notebook.AddPage(self.audio_output_panel, _("Audio Output"))
 
@@ -556,7 +562,9 @@ class SettingsDialog(wx.Dialog):
             self.sapi_rate_slider.SetValue(self.current_settings.get("onecore_voice_rate_percent", 100))
         else:
             self.sapi_rate_slider.SetValue(self.current_settings.get("sapi5_voice_rate_percent", 100))
-        self.ducking_spin.SetValue(self.current_settings.get("mp3_audio_ducking_level_db", -15))
+        self.ducking_spin.SetValue(self.current_settings.get("mp3_audio_ducking_level_db", -10))
+        mode = self.current_settings.get("ad_overlap_mode", "pause")
+        self.overlap_radio.SetSelection(self.overlap_modes.index(mode) if mode in self.overlap_modes else 0)
         for key, ctrl in self.cloud_ctrls.items():
             ctrl.ChangeValue(str(self.current_settings.get(key) or ""))
         self.gender_voice_checkbox.SetValue(bool(self.current_settings.get("dialogue_voice_by_gender", True)))
@@ -623,6 +631,7 @@ class SettingsDialog(wx.Dialog):
             self.current_settings["onecore_voice_rate_percent"] = 100
 
         self.current_settings["mp3_audio_ducking_level_db"] = self.ducking_spin.GetValue()
+        self.current_settings["ad_overlap_mode"] = self.overlap_modes[self.overlap_radio.GetSelection()]
         for key, ctrl in self.cloud_ctrls.items():
             self.current_settings[key] = ctrl.GetValue().strip()
         self.current_settings["dialogue_voice_by_gender"] = self.gender_voice_checkbox.IsChecked()

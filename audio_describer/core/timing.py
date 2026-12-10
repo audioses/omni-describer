@@ -122,6 +122,28 @@ def speech_free_windows(probs, frame_sec, duration=None, threshold=0.5, min_gap=
     return windows
 
 
+def extended_ad_schedule(ads, windows, gap=0.3):
+    """Extended description: the original holds instead of being talked over.
+
+    ads: [(start_sec, spoken_duration_sec)] sorted by start; windows: [(start, end)] without speech.
+    Returns (out_starts, pauses): each description's start in the output timeline, and
+    [(original_sec, pause_sec)] where the original must hold so no description covers speech.
+    A description never overlaps the previous one (`gap` seconds between them)."""
+    out_starts, pauses, shift, prev_end = [], [], 0.0, None
+    for start, duration in ads:
+        s = start if prev_end is None else max(start, prev_end + gap)
+        freeze = next((e for a, e in windows if a <= s < e), s)  # speech resumes here
+        out_starts.append(round(s + shift, 3))
+        overflow = s + duration - freeze
+        if overflow > 0:
+            pauses.append((round(freeze, 3), round(overflow, 3)))
+            shift += overflow
+            prev_end = freeze
+        else:
+            prev_end = s + duration
+    return out_starts, pauses
+
+
 def format_mmss(seconds):
     """Seconds -> "MM:SS.s", the timestamp format the description prompt uses."""
     minutes, sec = divmod(max(0.0, float(seconds)), 60)
