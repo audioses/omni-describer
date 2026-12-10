@@ -1800,6 +1800,9 @@ msgstr "Не удалось описать ни одной части видео
 msgid "Other vision model, OpenAI-compatible (still frames, no sound)"
 msgstr "Другая модель распознавания изображений, совместимая с OpenAI (статичные кадры, без звука)"
 
+msgid "This feature uses Gemini, but video descriptions are set to another AI in Settings, so nothing was sent to Google. Switch to Gemini in Settings to use it."
+msgstr "Эта функция использует Gemini, но в настройках для описания видео выбран другой ИИ, поэтому в Google ничего не отправлено. Чтобы воспользоваться ею, выберите Gemini в настройках."
+
 #, python-format
 msgid "Partly done: generated %d audio descriptions."
 msgstr "Выполнено частично: сгенерировано аудиоописаний: %d."

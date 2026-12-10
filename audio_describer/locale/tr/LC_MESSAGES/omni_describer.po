@@ -1967,6 +1967,9 @@ msgstr "Videonun hiçbir bölümü betimlenemedi: %s"
 msgid "Other vision model, OpenAI-compatible (still frames, no sound)"
 msgstr "Başka bir görüntü modeli, OpenAI uyumlu (sabit kareler, ses yok)"
 
+msgid "This feature uses Gemini, but video descriptions are set to another AI in Settings, so nothing was sent to Google. Switch to Gemini in Settings to use it."
+msgstr "Bu özellik Gemini'yi kullanır, ancak video betimlemeleri Ayarlar'da başka bir yapay zekaya ayarlı olduğu için Google'a hiçbir şey gönderilmedi. Kullanmak için Ayarlar'dan Gemini'ye geçin."
+
 #, python-format
 msgid "Partly done: generated %d audio descriptions."
 msgstr "Kısmen tamamlandı: %d betimleme oluşturuldu."
