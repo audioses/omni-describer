@@ -4,8 +4,10 @@ import os
 import subprocess
 import json
 import sys # <-- Import sys to check for frozen state
+import time
 
 from audio_describer import config # For TEMP_DIR_NAME
+from audio_describer import app_state
 from audio_describer.utils.logger import app_logger
 from audio_describer.models import config_model # For getting settings
 # Re-import _ if it was missing, or ensure it's globally available if using a framework
@@ -133,6 +135,41 @@ def _check_and_update_yt_dlp():
 # --- END MODIFICATION ---
 
 
+def _communicate_cancellable(process, timeout, on_cancel=None):
+    """process.communicate(timeout), but Escape (or closing the app) kills yt-dlp and raises
+    GenerationCancelled. on_cancel() runs after the kill, to remove partial downloads."""
+    deadline = time.monotonic() + timeout
+    while True:
+        try:
+            return process.communicate(timeout=0.2)
+        except subprocess.TimeoutExpired:
+            if app_state.cancel_requested():
+                app_logger.info("Download cancelled by user, stopping yt-dlp.")
+                process.kill()
+                process.communicate()
+                if on_cancel is not None:
+                    on_cancel()
+                raise app_state.GenerationCancelled("Generation cancelled by user.")
+            if time.monotonic() > deadline:
+                raise
+
+
+def _remove_partial_downloads(output_dir, video_id):
+    """Delete what a stopped yt-dlp left for this video: <id>.<ext>.part, <id>.f137.mp4,
+    <id>.temp.mp4 and the like. Only names starting with "<id>." are touched."""
+    try:
+        names = os.listdir(output_dir)
+    except OSError:
+        return
+    for name in names:
+        if name.startswith(video_id + "."):
+            try:
+                os.remove(os.path.join(output_dir, name))
+                app_logger.info("Removed partial download: %s" % name)
+            except OSError as e:
+                app_logger.warning("Could not remove partial download %s: %s" % (name, e))
+
+
 def get_video_info(video_url):
     """
     Fetches video information using yt-dlp without downloading the video.
@@ -165,7 +202,7 @@ def get_video_info(video_url):
         # Note: creationflags=subprocess.CREATE_NO_WINDOW is Windows-specific
         creation_flags = subprocess.CREATE_NO_WINDOW if os.name == 'nt' else 0
         process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding='utf-8', creationflags=creation_flags)
-        stdout, stderr = process.communicate(timeout=60)
+        stdout, stderr = _communicate_cancellable(process, 60)
 
         if process.returncode != 0:
             # Keep this error unwrapped. Mark N/A for translation as it's potentially user-visible in the log output via the UI.
@@ -204,6 +241,8 @@ def get_video_info(video_url):
         app_logger.error("Failed to parse yt-dlp JSON info output: %s. Output was: %s" % (e, log_stdout))
         # Mark exception message for translation
         raise DownloaderError(_("Failed to parse video information from yt-dlp. Output: %s") % log_stdout) # Raise our translatable error
+    except app_state.GenerationCancelled:
+        raise
     except Exception as e:
         # Catch any other unexpected errors
         # Keep this error unwrapped
@@ -297,7 +336,8 @@ def download_video(video_url, output_dir=TEMP_DOWNLOAD_DIR, desired_resolution=N
         app_logger.info("Download process started for %s. Expecting output at: %s" % (video_url, expected_download_path))
         creation_flags = subprocess.CREATE_NO_WINDOW if os.name == 'nt' else 0
         process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding='utf-8', creationflags=creation_flags)
-        stdout, stderr = process.communicate(timeout=1800)
+        stdout, stderr = _communicate_cancellable(
+            process, 1800, on_cancel=lambda: _remove_partial_downloads(output_dir, video_id))
 
         if process.returncode != 0:
             err_msg = "yt-dlp download failed for %s. RC: %s\nStdout: %s\nStderr: %s" % (video_url, process.returncode, stdout.strip() if stdout else _('N/A'), stderr.strip() if stderr else _('N/A'))
@@ -334,7 +374,7 @@ def download_video(video_url, output_dir=TEMP_DOWNLOAD_DIR, desired_resolution=N
         app_logger.error("Timeout downloading video %s." % video_url)
         if process: process.kill()
         raise DownloaderError(_("Timeout downloading video: %s") % video_url)
-    except DownloaderError:
+    except (DownloaderError, app_state.GenerationCancelled):
         raise
     except Exception as e:
         app_logger.error("An unexpected error occurred during download for %s: %s" % (video_url, e), exc_info=True)
