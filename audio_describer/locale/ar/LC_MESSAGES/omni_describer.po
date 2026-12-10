@@ -1833,6 +1833,9 @@ msgstr "تعذّر وصف أي جزء من الفيديو: %s"
 msgid "Other vision model, OpenAI-compatible (still frames, no sound)"
 msgstr "نموذج رؤية آخر متوافق مع OpenAI (لقطات ثابتة، بدون صوت)"
 
+msgid "This feature uses Gemini, but video descriptions are set to another AI in Settings, so nothing was sent to Google. Switch to Gemini in Settings to use it."
+msgstr "تستخدم هذه الميزة Gemini، لكن أوصاف الفيديو مضبوطة على ذكاء اصطناعي آخر في الإعدادات، لذلك لم يُرسَل أي شيء إلى Google. بدّل إلى Gemini في الإعدادات لاستخدامها."
+
 #, python-format
 msgid "Partly done: generated %d audio descriptions."
 msgstr "اكتمل جزئيًا: تم إنشاء %d وصف صوتي."

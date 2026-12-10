@@ -2025,6 +2025,9 @@ msgstr "Aucune partie de la vidéo n'a pu être décrite : %s"
 msgid "Other vision model, OpenAI-compatible (still frames, no sound)"
 msgstr "Autre modèle de vision, compatible OpenAI (images fixes, sans son)"
 
+msgid "This feature uses Gemini, but video descriptions are set to another AI in Settings, so nothing was sent to Google. Switch to Gemini in Settings to use it."
+msgstr "Cette fonction utilise Gemini, mais les descriptions vidéo sont confiées à une autre IA dans les Paramètres : rien n'a donc été envoyé à Google. Choisissez Gemini dans les Paramètres pour l'utiliser."
+
 #, python-format
 msgid "Partly done: generated %d audio descriptions."
 msgstr "Terminé en partie : %d audiodescriptions générées."

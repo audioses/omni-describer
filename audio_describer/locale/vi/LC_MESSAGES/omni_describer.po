@@ -1756,6 +1756,9 @@ msgstr "Không thể mô tả bất kỳ phần nào của video: %s"
 msgid "Other vision model, OpenAI-compatible (still frames, no sound)"
 msgstr "Mô hình thị giác khác, tương thích OpenAI (khung hình tĩnh, không có âm thanh)"
 
+msgid "This feature uses Gemini, but video descriptions are set to another AI in Settings, so nothing was sent to Google. Switch to Gemini in Settings to use it."
+msgstr "Tính năng này dùng Gemini, nhưng phần mô tả video đang được đặt cho một AI khác trong Cài đặt, nên không có gì được gửi tới Google. Hãy chuyển sang Gemini trong Cài đặt để sử dụng."
+
 #, python-format
 msgid "Partly done: generated %d audio descriptions."
 msgstr "Hoàn thành một phần: đã tạo được %d mô tả âm thanh."
