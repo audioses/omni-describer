@@ -67,8 +67,9 @@ def core_directives(rules):
     return "\n" + "\n".join([rules.get("core_directives_title", "")] + lines) + "\n"
 
 
-def build_unified_prompts(user_prompt, initial_glossary=None):
-    """System + user prompts for one generation request; initial_glossary = characters reused from the previous video."""
+def build_unified_prompts(user_prompt, initial_glossary=None, can_hear=True):
+    """System + user prompts for one generation request; initial_glossary = characters reused from the previous video.
+    can_hear=False (still-frame models): no dialogue translation line, there is no soundtrack to translate."""
     rules = load_rules()
     system_instruction = _fill(rules.get("system_video", "{core_directives}"), core_directives=core_directives(rules))
 
@@ -85,7 +86,7 @@ def build_unified_prompts(user_prompt, initial_glossary=None):
         _fill(rules.get("language_line", ""), language=language),
         _fill(rules.get("verbosity_line", ""), text=verbosity_instruction),
     ]
-    if config_model.get_setting("translate_foreign_dialogue"):
+    if can_hear and config_model.get_setting("translate_foreign_dialogue"):
         parts.append(_fill(rules.get("dialogue_translation_line", ""), language=language))
     if initial_glossary:
         parts.append(_fill(rules.get("known_characters_line", ""),

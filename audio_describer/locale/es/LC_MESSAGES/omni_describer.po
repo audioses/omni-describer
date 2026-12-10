@@ -1932,6 +1932,86 @@ msgstr ""
 msgid "Relaunching application..."
 msgstr ""
 
+#, python-format
+msgid "AI is thinking... part %(i)d of %(n)d"
+msgstr "La IA está pensando... parte %(i)d de %(n)d"
+
+#, python-format
+msgid "Could not reach the vision service at %s. Is the local server running?"
+msgstr "No se pudo conectar con el servicio de visión en %s. ¿Está en ejecución el servidor local?"
+
+msgid "Could not read the length of the video."
+msgstr "No se pudo leer la duración del vídeo."
+
+#, python-format
+msgid "Describing with %s (still frames, without sound)."
+msgstr "Describiendo con %s (fotogramas fijos, sin sonido)."
+
+msgid "Detecting pauses in the dialogue..."
+msgstr "Detectando pausas en el diálogo..."
+
+#, python-format
+msgid "FFmpeg could not read frames from the video: %s"
+msgstr "FFmpeg no pudo leer los fotogramas del vídeo: %s"
+
+msgid "FFmpeg is required to describe a video with another vision model."
+msgstr "Se necesita FFmpeg para describir un vídeo con otro modelo de visión."
+
+msgid "Gemini (whole video with its sound)"
+msgstr "Gemini (vídeo completo con su sonido)"
+
+#, python-format
+msgid "No part of the video could be described: %s"
+msgstr "No se pudo describir ninguna parte del vídeo: %s"
+
+msgid "Other vision model, OpenAI-compatible (still frames, no sound)"
+msgstr "Otro modelo de visión, compatible con OpenAI (fotogramas fijos, sin sonido)"
+
+#, python-format
+msgid "Partly done: generated %d audio descriptions."
+msgstr "Completado en parte: se generaron %d audiodescripciones."
+
+msgid "Set the server address and the model of the OpenAI-compatible vision service in Settings."
+msgstr "Configure la dirección del servidor y el modelo del servicio de visión compatible con OpenAI en Ajustes."
+
+#, python-format
+msgid "Some parts could not be described (%(spans)s): %(reason)s"
+msgstr "Algunas partes no se pudieron describir (%(spans)s): %(reason)s"
+
+msgid "The vision model did not answer in the expected format."
+msgstr "El modelo de visión no respondió en el formato esperado."
+
+#, python-format
+msgid "The vision service is busy; trying again in %d s..."
+msgstr "El servicio de visión está ocupado; se reintentará en %d s..."
+
+#, python-format
+msgid "The vision service is still unavailable after %(n)d attempts: %(detail)s"
+msgstr "El servicio de visión sigue sin estar disponible tras %(n)d intentos: %(detail)s"
+
+#, python-format
+msgid "The vision service refused the API key (%(code)d)."
+msgstr "El servicio de visión rechazó la clave de API (%(code)d)."
+
+#, python-format
+msgid "The vision service refused the request (model '%(model)s'): %(detail)s"
+msgstr "El servicio de visión rechazó la solicitud (modelo '%(model)s'): %(detail)s"
+
+msgid "Use an https:// address for an online vision service; http:// is only for this computer."
+msgstr "Use una dirección https:// para un servicio de visión en línea; http:// es solo para este equipo."
+
+msgid "Video descriptions made by:"
+msgstr "Descripciones de vídeo generadas por:"
+
+msgid "Vision model:"
+msgstr "Modelo de visión:"
+
+msgid "Vision service API key (empty for a local server):"
+msgstr "Clave de API del servicio de visión (vacía para un servidor local):"
+
+msgid "Vision service address (OpenRouter, LM Studio, Ollama http://localhost:11434/v1...):"
+msgstr "Dirección del servicio de visión (OpenRouter, LM Studio, Ollama http://localhost:11434/v1...):"
+
 #~ msgid "AI response structure is missing content or parts."
 #~ msgstr "A la estructura de respuesta de la IA le faltan contenido o partes."
 

@@ -293,16 +293,21 @@ class MainWindow(wx.Frame):
     def _processing_task_runner(self, video_handler_func, video_handler_args, user_prompt, cancel_event, initial_glossary=None):
         # Escape on this run: ffmpeg, Gemini requests, retry waits and the upload below stop early.
         app_state.set_cancel_event(cancel_event)
+        self._run_notices = []  # read by on_processing_complete once this thread is done
         def ui_status_updater(message):
             if "Video processing" in message and "state:" in message:
                 sound_player.play("progress.mp3")
-            
+
             user_friendly_messages = [
                 _("Video is ACTIVE."), _("AI is thinking..."),
                 _("Successfully parsed"), _("Timestamp correction complete"),
                 _("Removed repetitive descriptions")
             ]
-            if any(msg in message for msg in user_friendly_messages):
+            if isinstance(message, app_state.Notice):  # retries, skipped parts: always shown, any language
+                wx.CallAfter(self.set_processing_status, str(message))
+                if message.final:
+                    self._run_notices.append(str(message))
+            elif any(msg in message for msg in user_friendly_messages):
                  wx.CallAfter(self.set_processing_status, message)
 
         original_video_path = None
@@ -436,6 +441,9 @@ class MainWindow(wx.Frame):
             success_msg = _("Success! Generated %d audio descriptions.") % len(descriptions)
             if character_glossary:
                 success_msg += " " + _("Identified %d characters.") % len(character_glossary)
+            notices = getattr(self, "_run_notices", [])
+            if notices:  # e.g. parts the vision model could not describe: say so, not just "Success!"
+                success_msg = _("Partly done: generated %d audio descriptions.") % len(descriptions) + " " + " ".join(notices)
             self.set_processing_status(success_msg)
             
             try:

@@ -1720,3 +1720,83 @@ msgstr "Tải xuống hoặc áp dụng bản cập nhật thất bại: {}"
 #: utils/update_checker.py:89
 msgid "Update Error"
 msgstr "Lỗi Cập nhật"
+
+#, python-format
+msgid "AI is thinking... part %(i)d of %(n)d"
+msgstr "AI đang suy nghĩ... phần %(i)d trên %(n)d"
+
+#, python-format
+msgid "Could not reach the vision service at %s. Is the local server running?"
+msgstr "Không thể kết nối tới dịch vụ thị giác tại %s. Máy chủ cục bộ đã chạy chưa?"
+
+msgid "Could not read the length of the video."
+msgstr "Không thể đọc thời lượng của video."
+
+#, python-format
+msgid "Describing with %s (still frames, without sound)."
+msgstr "Đang mô tả bằng %s (khung hình tĩnh, không có âm thanh)."
+
+msgid "Detecting pauses in the dialogue..."
+msgstr "Đang phát hiện các khoảng lặng trong lời thoại..."
+
+#, python-format
+msgid "FFmpeg could not read frames from the video: %s"
+msgstr "FFmpeg không thể đọc khung hình từ video: %s"
+
+msgid "FFmpeg is required to describe a video with another vision model."
+msgstr "Cần có FFmpeg để mô tả video bằng một mô hình thị giác khác."
+
+msgid "Gemini (whole video with its sound)"
+msgstr "Gemini (toàn bộ video kèm âm thanh)"
+
+#, python-format
+msgid "No part of the video could be described: %s"
+msgstr "Không thể mô tả bất kỳ phần nào của video: %s"
+
+msgid "Other vision model, OpenAI-compatible (still frames, no sound)"
+msgstr "Mô hình thị giác khác, tương thích OpenAI (khung hình tĩnh, không có âm thanh)"
+
+#, python-format
+msgid "Partly done: generated %d audio descriptions."
+msgstr "Hoàn thành một phần: đã tạo được %d mô tả âm thanh."
+
+msgid "Set the server address and the model of the OpenAI-compatible vision service in Settings."
+msgstr "Hãy đặt địa chỉ máy chủ và mô hình của dịch vụ thị giác tương thích OpenAI trong phần Cài đặt."
+
+#, python-format
+msgid "Some parts could not be described (%(spans)s): %(reason)s"
+msgstr "Một số phần không thể mô tả (%(spans)s): %(reason)s"
+
+msgid "The vision model did not answer in the expected format."
+msgstr "Mô hình thị giác không trả lời theo định dạng mong đợi."
+
+#, python-format
+msgid "The vision service is busy; trying again in %d s..."
+msgstr "Dịch vụ thị giác đang bận; thử lại sau %d giây..."
+
+#, python-format
+msgid "The vision service is still unavailable after %(n)d attempts: %(detail)s"
+msgstr "Dịch vụ thị giác vẫn không khả dụng sau %(n)d lần thử: %(detail)s"
+
+#, python-format
+msgid "The vision service refused the API key (%(code)d)."
+msgstr "Dịch vụ thị giác đã từ chối khóa API (%(code)d)."
+
+#, python-format
+msgid "The vision service refused the request (model '%(model)s'): %(detail)s"
+msgstr "Dịch vụ thị giác đã từ chối yêu cầu (mô hình '%(model)s'): %(detail)s"
+
+msgid "Use an https:// address for an online vision service; http:// is only for this computer."
+msgstr "Hãy dùng địa chỉ https:// cho dịch vụ thị giác trực tuyến; http:// chỉ dành cho máy tính này."
+
+msgid "Video descriptions made by:"
+msgstr "Mô tả video được tạo bởi:"
+
+msgid "Vision model:"
+msgstr "Mô hình thị giác:"
+
+msgid "Vision service API key (empty for a local server):"
+msgstr "Khóa API của dịch vụ thị giác (để trống nếu dùng máy chủ cục bộ):"
+
+msgid "Vision service address (OpenRouter, LM Studio, Ollama http://localhost:11434/v1...):"
+msgstr "Địa chỉ dịch vụ thị giác (OpenRouter, LM Studio, Ollama http://localhost:11434/v1...):"

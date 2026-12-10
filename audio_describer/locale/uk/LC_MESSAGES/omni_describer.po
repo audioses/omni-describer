@@ -1761,5 +1761,85 @@ msgstr "Не вдалося завантажити або застосувати
 msgid "Update Error"
 msgstr "Помилка оновлення"
 
+#, python-format
+msgid "AI is thinking... part %(i)d of %(n)d"
+msgstr "ШІ думає... частина %(i)d з %(n)d"
+
+#, python-format
+msgid "Could not reach the vision service at %s. Is the local server running?"
+msgstr "Не вдалося під'єднатися до сервісу розпізнавання зображень за адресою %s. Чи запущено локальний сервер?"
+
+msgid "Could not read the length of the video."
+msgstr "Не вдалося визначити тривалість відео."
+
+#, python-format
+msgid "Describing with %s (still frames, without sound)."
+msgstr "Опис за допомогою %s (статичні кадри, без звуку)."
+
+msgid "Detecting pauses in the dialogue..."
+msgstr "Пошук пауз у діалогах..."
+
+#, python-format
+msgid "FFmpeg could not read frames from the video: %s"
+msgstr "FFmpeg не вдалося прочитати кадри з відео: %s"
+
+msgid "FFmpeg is required to describe a video with another vision model."
+msgstr "Для опису відео за допомогою іншої моделі розпізнавання зображень потрібен FFmpeg."
+
+msgid "Gemini (whole video with its sound)"
+msgstr "Gemini (усе відео разом зі звуком)"
+
+#, python-format
+msgid "No part of the video could be described: %s"
+msgstr "Не вдалося описати жодної частини відео: %s"
+
+msgid "Other vision model, OpenAI-compatible (still frames, no sound)"
+msgstr "Інша модель розпізнавання зображень, сумісна з OpenAI (статичні кадри, без звуку)"
+
+#, python-format
+msgid "Partly done: generated %d audio descriptions."
+msgstr "Виконано частково: згенеровано аудіоописів: %d."
+
+msgid "Set the server address and the model of the OpenAI-compatible vision service in Settings."
+msgstr "Укажіть у налаштуваннях адресу сервера та модель сервісу розпізнавання зображень, сумісного з OpenAI."
+
+#, python-format
+msgid "Some parts could not be described (%(spans)s): %(reason)s"
+msgstr "Деякі частини не вдалося описати (%(spans)s): %(reason)s"
+
+msgid "The vision model did not answer in the expected format."
+msgstr "Модель розпізнавання зображень відповіла не в очікуваному форматі."
+
+#, python-format
+msgid "The vision service is busy; trying again in %d s..."
+msgstr "Сервіс розпізнавання зображень зайнятий; повторна спроба через %d с..."
+
+#, python-format
+msgid "The vision service is still unavailable after %(n)d attempts: %(detail)s"
+msgstr "Сервіс розпізнавання зображень досі недоступний після %(n)d спроб: %(detail)s"
+
+#, python-format
+msgid "The vision service refused the API key (%(code)d)."
+msgstr "Сервіс розпізнавання зображень відхилив API-ключ (%(code)d)."
+
+#, python-format
+msgid "The vision service refused the request (model '%(model)s'): %(detail)s"
+msgstr "Сервіс розпізнавання зображень відхилив запит (модель '%(model)s'): %(detail)s"
+
+msgid "Use an https:// address for an online vision service; http:// is only for this computer."
+msgstr "Для онлайн-сервісу розпізнавання зображень використовуйте адресу https://; http:// — лише для цього комп'ютера."
+
+msgid "Video descriptions made by:"
+msgstr "Описи відео створюються за допомогою:"
+
+msgid "Vision model:"
+msgstr "Модель розпізнавання зображень:"
+
+msgid "Vision service API key (empty for a local server):"
+msgstr "API-ключ сервісу розпізнавання зображень (порожньо для локального сервера):"
+
+msgid "Vision service address (OpenRouter, LM Studio, Ollama http://localhost:11434/v1...):"
+msgstr "Адреса сервісу розпізнавання зображень (OpenRouter, LM Studio, Ollama http://localhost:11434/v1...):"
+
 #~ msgid "English (Default)"
 #~ msgstr "Англійська (за замовчуванням)"
