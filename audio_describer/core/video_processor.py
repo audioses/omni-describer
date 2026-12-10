@@ -7,7 +7,7 @@ import sys
 import json
 import math
 
-from audio_describer import config
+from audio_describer import config, app_state
 from audio_describer.utils.logger import app_logger
 from audio_describer.core import youtube_downloader
 from audio_describer.models import config_model
@@ -192,6 +192,13 @@ def preprocess_video_for_ai(original_video_path, status_update_callback=None):
         process = run_command(ffmpeg_cmd)
 
         if process.returncode != 0:
+            # ffmpeg may have written part of the file (always does when Escape stops it).
+            try:
+                if os.path.exists(processed_video_path):
+                    os.remove(processed_video_path)
+            except OSError as e:
+                app_logger.warning(f"Could not remove partial pre-processed video {processed_video_path}: {e}")
+            app_state.raise_if_cancelled()
             err_msg = _("Failed to pre-process video; using original. Error: %s") % process.stderr
             if status_update_callback: status_update_callback(err_msg)
             app_logger.error(err_msg)
@@ -204,6 +211,8 @@ def preprocess_video_for_ai(original_video_path, status_update_callback=None):
         if status_update_callback: status_update_callback(_("Video pre-processing complete."))
         return processed_video_path, True
 
+    except app_state.GenerationCancelled:
+        raise
     except Exception as e:
         err_msg = _("Error during video pre-processing; using original. Error: %s") % e
         if status_update_callback: status_update_callback(err_msg)
