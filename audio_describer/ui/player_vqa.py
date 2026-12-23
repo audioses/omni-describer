@@ -31,9 +31,10 @@ class DownloaderError(Exception): pass
 def handle_ask_more(player_instance):
     if not player_instance.vlc_player: return
     
-    was_playing = player_instance.vlc_player.is_playing()
+    # Held for a long description = playing, as far as the user knows.
+    was_playing = player_instance._hold.cancel() or player_instance.vlc_player.is_playing()
     if was_playing:
-        player_instance.vlc_player.pause()
+        player_instance.vlc_player.set_pause(1)
     
     current_time_ms = player_instance.vlc_player.get_time()
     if current_time_ms < 0:
@@ -110,13 +111,13 @@ def _handle_ask_more_thread(player_instance, user_question, segment_start_ms, co
 def handle_explore_scene(player_instance):
     if not player_instance.vlc_player: return
     
-    with ExploreSceneOptionsDialog(player_instance) as options_dlg:
+    with player_instance._hold.suspended(), ExploreSceneOptionsDialog(player_instance) as options_dlg:
         if options_dlg.ShowModal() != wx.ID_OK:
             return
         options = options_dlg.GetValues()
 
-    if player_instance.vlc_player.is_playing():
-        player_instance.vlc_player.pause()
+    player_instance._hold.cancel()
+    player_instance.vlc_player.set_pause(1)
     current_time_ms = player_instance.vlc_player.get_time()
     media_total_duration_ms = player_instance.vlc_player.get_length()
 

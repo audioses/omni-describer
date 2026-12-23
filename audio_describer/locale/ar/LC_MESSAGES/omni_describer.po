@@ -1816,6 +1816,18 @@ msgstr "جارٍ الوصف باستخدام %s (لقطات ثابتة، بدو�
 msgid "Detecting pauses in the dialogue..."
 msgstr "جارٍ اكتشاف فترات الصمت في الحوار..."
 
+msgid "When a description is longer than the pause in the dialogue (player and MP3):"
+msgstr "عندما يكون الوصف أطول من فترة الصمت في الحوار (المشغل وMP3):"
+
+msgid "Pause the video until the description ends (dialogue never covered)"
+msgstr "إيقاف الفيديو مؤقتًا حتى ينتهي الوصف (لا تتم تغطية الحوار أبدًا)"
+
+msgid "Lower the original sound and keep playing (may cover dialogue)"
+msgstr "خفض الصوت الأصلي ومتابعة التشغيل (قد يغطي الحوار)"
+
+msgid "Your screen reader's speed, in words per minute (sets how long the player pauses):"
+msgstr "سرعة قارئ الشاشة لديك، بالكلمات في الدقيقة (تحدد مدة توقف المشغل):"
+
 #, python-format
 msgid "FFmpeg could not read frames from the video: %s"
 msgstr "تعذّر على FFmpeg قراءة الإطارات من الفيديو: %s"

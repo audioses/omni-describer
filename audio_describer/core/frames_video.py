@@ -158,7 +158,7 @@ def describe_video(video_path, user_prompt="", status=None, initial_glossary=Non
         app_state.raise_if_cancelled()
 
     rules = prompts.load_rules()
-    system = prompts._fill(rules.get("system_frames", "{core_directives}"), core_directives=prompts.core_directives(rules))
+    system = prompts._fill(rules.get("system_frames", "{core_directives}"), core_directives=prompts.core_directives(rules, can_hear=False))
     glossary = [dict(g) for g in initial_glossary or ()]
     descriptions, failed_in_a_row, skipped, last_error = [], 0, [], None
     segments = _segments(duration)

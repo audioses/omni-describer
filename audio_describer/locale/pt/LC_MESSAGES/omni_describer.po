@@ -2011,6 +2011,18 @@ msgstr "A descrever com %s (imagens fixas, sem som)."
 msgid "Detecting pauses in the dialogue..."
 msgstr "A detetar pausas no diálogo..."
 
+msgid "When a description is longer than the pause in the dialogue (player and MP3):"
+msgstr "Quando uma descrição é mais longa do que a pausa no diálogo (leitor e MP3):"
+
+msgid "Pause the video until the description ends (dialogue never covered)"
+msgstr "Pausar o vídeo até a descrição terminar (o diálogo nunca é coberto)"
+
+msgid "Lower the original sound and keep playing (may cover dialogue)"
+msgstr "Baixar o som original e continuar a reprodução (pode cobrir o diálogo)"
+
+msgid "Your screen reader's speed, in words per minute (sets how long the player pauses):"
+msgstr "Velocidade do seu leitor de ecrã, em palavras por minuto (determina a duração das pausas do leitor de vídeo):"
+
 #, python-format
 msgid "FFmpeg could not read frames from the video: %s"
 msgstr "O FFmpeg não conseguiu ler as imagens do vídeo: %s"

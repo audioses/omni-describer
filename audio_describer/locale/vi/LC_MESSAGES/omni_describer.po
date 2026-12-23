@@ -1739,6 +1739,18 @@ msgstr "Đang mô tả bằng %s (khung hình tĩnh, không có âm thanh)."
 msgid "Detecting pauses in the dialogue..."
 msgstr "Đang phát hiện các khoảng lặng trong lời thoại..."
 
+msgid "When a description is longer than the pause in the dialogue (player and MP3):"
+msgstr "Khi lời mô tả dài hơn khoảng lặng trong lời thoại (trình phát và MP3):"
+
+msgid "Pause the video until the description ends (dialogue never covered)"
+msgstr "Tạm dừng video cho đến khi mô tả kết thúc (không bao giờ che lời thoại)"
+
+msgid "Lower the original sound and keep playing (may cover dialogue)"
+msgstr "Giảm âm thanh gốc và tiếp tục phát (có thể che lời thoại)"
+
+msgid "Your screen reader's speed, in words per minute (sets how long the player pauses):"
+msgstr "Tốc độ của trình đọc màn hình, tính bằng từ mỗi phút (quyết định thời gian trình phát tạm dừng):"
+
 #, python-format
 msgid "FFmpeg could not read frames from the video: %s"
 msgstr "FFmpeg không thể đọc khung hình từ video: %s"

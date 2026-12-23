@@ -1950,6 +1950,18 @@ msgstr "%s ile betimleniyor (sabit kareler, ses olmadan)."
 msgid "Detecting pauses in the dialogue..."
 msgstr "Diyaloglardaki duraklamalar algılanıyor..."
 
+msgid "When a description is longer than the pause in the dialogue (player and MP3):"
+msgstr "Bir betimleme diyalogdaki duraklamadan uzun olduğunda (oynatıcı ve MP3):"
+
+msgid "Pause the video until the description ends (dialogue never covered)"
+msgstr "Betimleme bitene kadar videoyu duraklat (diyalog asla örtülmez)"
+
+msgid "Lower the original sound and keep playing (may cover dialogue)"
+msgstr "Orijinal sesi kıs ve oynatmaya devam et (diyaloğu örtebilir)"
+
+msgid "Your screen reader's speed, in words per minute (sets how long the player pauses):"
+msgstr "Ekran okuyucunuzun hızı, dakikadaki kelime sayısı (oynatıcının ne kadar duraklayacağını belirler):"
+
 #, python-format
 msgid "FFmpeg could not read frames from the video: %s"
 msgstr "FFmpeg videodan kareleri okuyamadı: %s"

@@ -49,11 +49,16 @@ class AdRulesTest(unittest.TestCase):
         system, _ = prompts.build_unified_prompts("")
         self.assertEqual(system, 'SYS \nRULES:\n1.  one\n2.  two\n {"json": 1}')
 
+    def test_rules_about_sound_only_for_models_that_can_hear(self):
+        rules = {"core_directives": ["one"], "core_directives_audio": ["sounds"]}
+        self.assertIn("2.  sounds", prompts.core_directives(rules))
+        self.assertNotIn("sounds", prompts.core_directives(rules, can_hear=False))
+
     def test_shipped_english_rules_have_every_key_the_code_uses(self):
         path = os.path.join(os.path.dirname(prompts.__file__), "..", "prompts", "rules", "en.json")
         with open(path, encoding="utf-8") as f:
             rules = json.load(f)
-        for key in ("system_video", "core_directives", "task", "task_with_glossary", "task_header",
+        for key in ("system_video", "core_directives", "core_directives_audio", "task", "task_with_glossary", "task_header",
                     "language_line", "verbosity_line", "verbosity", "user_focus"):
             self.assertIn(key, rules)
         self.assertIn("{core_directives}", rules["system_video"])

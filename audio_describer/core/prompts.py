@@ -62,8 +62,10 @@ def _fill(template, **values):
     return template
 
 
-def core_directives(rules):
-    lines = [f"{i}.{'  ' if i < 10 else ' '}{text}" for i, text in enumerate(rules.get("core_directives", []), 1)]
+def core_directives(rules, can_hear=True):
+    """can_hear=False (still-frame models): without the rules about voices and sounds, which only invite guesses."""
+    directives = rules.get("core_directives", []) + (rules.get("core_directives_audio", []) if can_hear else [])
+    lines = [f"{i}.{'  ' if i < 10 else ' '}{text}" for i, text in enumerate(directives, 1)]
     return "\n" + "\n".join([rules.get("core_directives_title", "")] + lines) + "\n"
 
 
@@ -71,7 +73,7 @@ def build_unified_prompts(user_prompt, initial_glossary=None, can_hear=True):
     """System + user prompts for one generation request; initial_glossary = characters reused from the previous video.
     can_hear=False (still-frame models): no dialogue translation line, there is no soundtrack to translate."""
     rules = load_rules()
-    system_instruction = _fill(rules.get("system_video", "{core_directives}"), core_directives=core_directives(rules))
+    system_instruction = _fill(rules.get("system_video", "{core_directives}"), core_directives=core_directives(rules, can_hear))
 
     verbosity_setting = config_model.get_setting("gemini_description_verbosity")
     verbosity = rules.get("verbosity", {})
