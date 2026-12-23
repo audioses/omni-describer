@@ -26,5 +26,5 @@ jobs:
 
       - name: Unit tests (pure functions, no wx needed)
         run: |
-          pip install cryptography==49.0.0
+          pip install cryptography==50.0.2
           python -m unittest discover -s tests -v
