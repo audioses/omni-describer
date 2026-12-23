@@ -60,9 +60,6 @@ a = Analysis(
         'IPython', 'Cython', 'astroid', 'pylint',
         'av', 'matplotlib', 'jupyter',
     ],
-    win_no_prefer_redirects=False,
-    win_private_assemblies=False,
-    cipher=None,  # Remove encryption here; handled by CLI
     noarchive=False,
 )
 
@@ -73,13 +70,14 @@ import os
 VC_RUNTIME = ('msvcp140.dll', 'msvcp140_1.dll', 'msvcp140_2.dll', 'vcruntime140.dll', 'vcruntime140_1.dll',
               'concrt140.dll')
 system32 = os.path.join(os.environ.get('SystemRoot', r'C:\Windows'), 'System32')
-a.binaries = [b for b in a.binaries if b[0].lower() not in VC_RUNTIME]
+# basename: PyInstaller 6 can keep a package's copy under its folder (wx\msvcp140.dll).
+a.binaries = [b for b in a.binaries if os.path.basename(b[0]).lower() not in VC_RUNTIME]
 for name in VC_RUNTIME:
     path = os.path.join(system32, name)
     if os.path.exists(path):
         a.binaries.append((name, path, 'BINARY'))
 
-pyz = PYZ(a.pure, a.zipped_data, cipher=None)
+pyz = PYZ(a.pure)
 
 # Part 4: Configure the final executable.
 exe = EXE(
@@ -104,10 +102,9 @@ exe = EXE(
 coll = COLLECT(
     exe,
     a.binaries,
-    a.zipfiles,
     a.datas,
     strip=False,
     upx=True,
     upx_exclude=[],
-    name='omni_describer_dist',
+    name='omni_describer_dist',  # PyInstaller 6: libraries and data go to _internal/
 )
