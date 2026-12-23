@@ -135,6 +135,15 @@ def _check_and_update_yt_dlp():
 # --- END MODIFICATION ---
 
 
+def _kill_tree(process):
+    """Kill yt-dlp and its children. yt-dlp.exe is a one-file build: the process we start only
+    launches the real one, so process.kill() alone leaves the download running."""
+    if os.name == 'nt':
+        subprocess.run(['taskkill', '/T', '/F', '/PID', str(process.pid)],
+                       capture_output=True, creationflags=subprocess.CREATE_NO_WINDOW)
+    process.kill()
+
+
 def _communicate_cancellable(process, timeout, on_cancel=None):
     """process.communicate(timeout), but Escape (or closing the app) kills yt-dlp and raises
     GenerationCancelled. on_cancel() runs after the kill, to remove partial downloads."""
@@ -145,7 +154,7 @@ def _communicate_cancellable(process, timeout, on_cancel=None):
         except subprocess.TimeoutExpired:
             if app_state.cancel_requested():
                 app_logger.info("Download cancelled by user, stopping yt-dlp.")
-                process.kill()
+                _kill_tree(process)
                 process.communicate()
                 if on_cancel is not None:
                     on_cancel()
@@ -232,7 +241,7 @@ def get_video_info(video_url):
     except subprocess.TimeoutExpired:
         # Keep this error unwrapped
         app_logger.error("Timeout fetching video info for %s." % video_url)
-        if process: process.kill()
+        if process: _kill_tree(process)
         # Mark exception message for translation
         raise DownloaderError(_("Timeout fetching video information.")) # Raise our translatable error
     except json.JSONDecodeError as e:
@@ -372,7 +381,7 @@ def download_video(video_url, output_dir=TEMP_DOWNLOAD_DIR, desired_resolution=N
          raise DownloaderError(err_msg)
     except subprocess.TimeoutExpired:
         app_logger.error("Timeout downloading video %s." % video_url)
-        if process: process.kill()
+        if process: _kill_tree(process)
         raise DownloaderError(_("Timeout downloading video: %s") % video_url)
     except (DownloaderError, app_state.GenerationCancelled):
         raise

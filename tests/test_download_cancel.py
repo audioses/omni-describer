@@ -29,6 +29,20 @@ class DownloadCancelTest(unittest.TestCase):
         self.assertIsNotNone(proc.poll())
         self.assertEqual(cleaned, [True])
 
+    @unittest.skipUnless(os.name == "nt", "taskkill")
+    def test_escape_stops_the_child_that_does_the_download(self):
+        # yt-dlp.exe is a one-file build: the parent only waits for the real process, which
+        # shares its pipes. If the child survived, communicate() would block until it ends.
+        event = threading.Event()
+        app_state.set_cancel_event(event)
+        child = "import subprocess, sys; subprocess.run([sys.executable, '-c', 'import time; time.sleep(30)'])"
+        proc = subprocess.Popen([sys.executable, "-c", child], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+        threading.Timer(1, event.set).start()
+        start = time.monotonic()
+        with self.assertRaises(app_state.GenerationCancelled):
+            yd._communicate_cancellable(proc, 60)
+        self.assertLess(time.monotonic() - start, 10)
+
     def test_timeout_still_raises_timeout(self):
         proc = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(30)"],
                                 stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
