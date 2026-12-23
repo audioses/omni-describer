@@ -290,6 +290,9 @@ class SettingsDialog(wx.Dialog):
                                                   _("Lower the original sound and keep playing (may cover dialogue)")],
                                          majorDimension=1, style=wx.RA_SPECIFY_COLS)
         audio_sizer.Add(self.overlap_radio, 0, wx.EXPAND|wx.ALL, 5)
+        audio_sizer.Add(wx.StaticText(self.audio_output_panel, label=_("Your screen reader's speed, in words per minute (sets how long the player pauses):")), 0, wx.ALL, 5)
+        self.reading_speed_spin = wx.SpinCtrl(self.audio_output_panel, value="180", min=80, max=900)
+        audio_sizer.Add(self.reading_speed_spin, 0, wx.EXPAND|wx.ALL, 5)
         self.audio_output_panel.SetSizer(audio_sizer)
         self.notebook.AddPage(self.audio_output_panel, _("Audio Output"))
 
@@ -565,6 +568,7 @@ class SettingsDialog(wx.Dialog):
         self.ducking_spin.SetValue(self.current_settings.get("mp3_audio_ducking_level_db", -10))
         mode = self.current_settings.get("ad_overlap_mode", "pause")
         self.overlap_radio.SetSelection(self.overlap_modes.index(mode) if mode in self.overlap_modes else 0)
+        self.reading_speed_spin.SetValue(self.current_settings.get("player_reading_speed_wpm", 180))
         for key, ctrl in self.cloud_ctrls.items():
             ctrl.ChangeValue(str(self.current_settings.get(key) or ""))
         self.gender_voice_checkbox.SetValue(bool(self.current_settings.get("dialogue_voice_by_gender", True)))
@@ -632,6 +636,7 @@ class SettingsDialog(wx.Dialog):
 
         self.current_settings["mp3_audio_ducking_level_db"] = self.ducking_spin.GetValue()
         self.current_settings["ad_overlap_mode"] = self.overlap_modes[self.overlap_radio.GetSelection()]
+        self.current_settings["player_reading_speed_wpm"] = self.reading_speed_spin.GetValue()
         for key, ctrl in self.cloud_ctrls.items():
             self.current_settings[key] = ctrl.GetValue().strip()
         self.current_settings["dialogue_voice_by_gender"] = self.gender_voice_checkbox.IsChecked()

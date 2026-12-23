@@ -1994,6 +1994,9 @@ msgstr "Mettre la vidéo en pause jusqu'à la fin de la description (dialogues j
 msgid "Lower the original sound and keep playing (may cover dialogue)"
 msgstr "Baisser le son original et continuer la lecture (peut couvrir les dialogues)"
 
+msgid "Your screen reader's speed, in words per minute (sets how long the player pauses):"
+msgstr "Vitesse de votre lecteur d'écran, en mots par minute (détermine la durée des pauses du lecteur vidéo) :"
+
 #, python-format
 msgid "FFmpeg could not read frames from the video: %s"
 msgstr "FFmpeg n'a pas pu lire les images de la vidéo : %s"

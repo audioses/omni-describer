@@ -1783,6 +1783,18 @@ msgstr "Описание с помощью %s (статичные кадры, б
 msgid "Detecting pauses in the dialogue..."
 msgstr "Поиск пауз в диалогах..."
 
+msgid "When a description is longer than the pause in the dialogue (player and MP3):"
+msgstr "Если описание длиннее паузы в диалоге (проигрыватель и MP3):"
+
+msgid "Pause the video until the description ends (dialogue never covered)"
+msgstr "Приостанавливать видео до конца описания (диалог никогда не перекрывается)"
+
+msgid "Lower the original sound and keep playing (may cover dialogue)"
+msgstr "Приглушать оригинальный звук и продолжать воспроизведение (может перекрывать диалог)"
+
+msgid "Your screen reader's speed, in words per minute (sets how long the player pauses):"
+msgstr "Скорость вашей программы экранного доступа, слов в минуту (определяет длительность пауз в проигрывателе):"
+
 #, python-format
 msgid "FFmpeg could not read frames from the video: %s"
 msgstr "FFmpeg не удалось прочитать кадры из видео: %s"

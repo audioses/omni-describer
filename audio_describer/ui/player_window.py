@@ -91,6 +91,7 @@ _setup_vlc_environment()
 
 from ..utils.logger import app_logger
 from ..core import video_processor, timing
+from ..core.description_hold import DescriptionHold, overflow_seconds
 from .accessibility_utils import speak_message, set_control_accessible_name
 from .edit_description_dialog import EditDescriptionDialog
 from .glossary_dialog import GlossaryDialog
@@ -120,8 +121,9 @@ class PlayerWindow(wx.Dialog):
         self.is_temp_video = is_temp_video
         self.parent_frame = parent
         self.currently_playing_description_index = -1
-        self._hold_token = None  # extended description: pending pause/resume of the video
         self._is_closing = False
+        # Extended description: pauses the video while a long description is read.
+        self._hold = DescriptionHold(lambda: None if self._is_closing else self.vlc_player, wx.CallLater)
         self._user_is_dragging_slider = False
         self.ask_more_dialog_instance = None
         self._original_state_before_ask_more = None
@@ -272,7 +274,7 @@ class PlayerWindow(wx.Dialog):
     def OnPlayPause(self, event):
         if not self.vlc_player or self._is_closing:
             return
-        self._hold_token = None  # the user takes over: cancel a pending extended-description resume
+        self._hold.cancel()  # the user takes over
 
         state = self.vlc_player.get_state()
         app_logger.info(f"Play button clicked. Current VLC state: {state}")
@@ -304,11 +306,13 @@ class PlayerWindow(wx.Dialog):
         if not self.vlc_player: return
         current_time = self.vlc_player.get_time()
         self.vlc_player.set_time(max(0, current_time - STATIC_SEEK_BUTTON_INTERVAL_MS))
+        self._hold.cancel_and_resume()
 
     def OnSeekFwd(self, event):
         if not self.vlc_player: return
         current_time = self.vlc_player.get_time()
         self.vlc_player.set_time(current_time + STATIC_SEEK_BUTTON_INTERVAL_MS)
+        self._hold.cancel_and_resume()
 
     def OnSeekSliderThumbTrack(self, event):
         if not self.vlc_player: return
@@ -323,6 +327,7 @@ class PlayerWindow(wx.Dialog):
         if not self.vlc_player: return
         pos = self.seek_slider.GetValue() / 1000.0
         self.vlc_player.set_position(pos)
+        self._hold.cancel_and_resume()
         self._user_is_dragging_slider = False
         wx.CallLater(100, self.OnTimer, None)
 
@@ -379,23 +384,10 @@ class PlayerWindow(wx.Dialog):
     def _hold_for_description(self, time_left, text):
         """Extended description: if the text needs longer than its pause, hold the video when the
         pause ends and resume once it has been read, instead of talking over the dialogue."""
-        # ponytail: screen reader speed unknown, estimated at 2.5 words/s; the MP3 export measures it.
-        overflow = len(text.split()) / 2.5 - time_left
-        if overflow <= 0:
-            return
-        token = self._hold_token = object()
-
-        def resume():
-            if self._hold_token is token and self.vlc_player and not self._is_closing:
-                self._hold_token = None
-                self.vlc_player.play()
-
-        def hold():
-            if self._hold_token is token and self.vlc_player and self.vlc_player.is_playing():
-                self.vlc_player.pause()
-                wx.CallLater(int(overflow * 1000), resume)
-
-        wx.CallLater(max(0, int(time_left * 1000)), hold)
+        # The screen reader does not tell when it has finished: estimated from the user's reading speed.
+        overflow = overflow_seconds(text, time_left, config_model.get_setting("player_reading_speed_wpm"))
+        if overflow > 0:
+            self._hold.schedule(time_left, overflow)
 
     def OnCloseWindow(self, event):
         app = wx.GetApp()
@@ -486,7 +478,7 @@ class PlayerWindow(wx.Dialog):
         player_vqa.handle_ask_more_submission(self, event)
         
     def OnCharacterVoices(self, event):
-        with GlossaryDialog(self, self.character_glossary, self.descriptions) as dlg:
+        with self._hold.suspended(), GlossaryDialog(self, self.character_glossary, self.descriptions) as dlg:
             if dlg.ShowModal() == wx.ID_OK:
                 # In place: the main window reuses this glossary (and its voices) for the next video.
                 self.character_glossary[:] = dlg.glossary
@@ -538,8 +530,9 @@ class PlayerWindow(wx.Dialog):
             """Seeks the VLC player to the given time in seconds."""
             if self.vlc_player:
                 self.vlc_player.set_time(int(time_sec * 1000))
+                self._hold.cancel_and_resume()
 
-        with EditDescriptionDialog(self, self.descriptions, video_duration, self.character_glossary, selected_original_index=selected_index, seek_callback=_seek_video_to_sec) as dlg:
+        with self._hold.suspended(), EditDescriptionDialog(self, self.descriptions, video_duration, self.character_glossary, selected_original_index=selected_index, seek_callback=_seek_video_to_sec) as dlg:
             if dlg.ShowModal() == wx.ID_OK:
                 self.descriptions = dlg.GetUpdatedDescriptions()
                 app_logger.info(f"Descriptions updated. New count: {len(self.descriptions)}")
@@ -577,7 +570,7 @@ class PlayerWindow(wx.Dialog):
         return closest_index
 
     def OnSettings(self, event):
-        with SettingsDialog(self) as dlg:
+        with self._hold.suspended(), SettingsDialog(self) as dlg:
             dlg.ShowModal()
 
     def AppendVQAUsage(self, usage_data):

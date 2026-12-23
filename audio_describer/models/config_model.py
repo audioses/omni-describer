@@ -88,6 +88,8 @@ DEFAULT_SETTINGS = {
     # Description longer than the pause in the dialogue: "pause" holds the original until it ends
     # (extended description, dialogue never covered), "duck" lowers it and talks over.
     "ad_overlap_mode": "pause",
+    # Player only: how fast the screen reader speaks, to know how long to hold the video.
+    "player_reading_speed_wpm": 180,
     "player_volume_percent": 50,
     "webapp_banner_shown": False,
 }
